@@ -10,9 +10,9 @@ export default function Footer() {
         <div className="footer-top">
           <div className="footer-brand">
             <Link to="/" className="logo footer-logo">
-              <img className="logo-mark" src={logoImageDark} alt="JAC Media Land Logo" />
+              <img className="logo-mark" src={logoImageDark} alt="JAC MediaLand Logo" />
               <div>
-                <span className="logo-text">JAC Media Land</span>
+                <span className="logo-text">JAC MediaLand</span>
                 <span className="logo-sub">making sense</span>
               </div>
             </Link>
@@ -28,11 +28,11 @@ export default function Footer() {
               </a>
             </div>
             <div className="social-links">
-              <a href="https://www.instagram.com/jac_medialand/" target="_blank" rel="noopener noreferrer" aria-label="JAC Media Land on Instagram"><FaInstagram /></a>
-              <a href="https://www.linkedin.com/in/jac-medialand-597111409/" target="_blank" rel="noopener noreferrer" aria-label="JAC Media Land on LinkedIn"><FaLinkedinIn /></a>
-              <a href="https://www.facebook.com/profile.php?id=61586776786162" target="_blank" rel="noopener noreferrer" aria-label="JAC Media Land on Facebook"><FaFacebookF /></a>
-              <a href="https://x.com/vjcharles_off" target="_blank" rel="noopener noreferrer" aria-label="JAC Media Land on X"><FaXTwitter /></a>
-              <a href="https://wa.me/917338891367" target="_blank" rel="noopener noreferrer" aria-label="Contact JAC Media Land on WhatsApp"><FaWhatsapp /></a>
+              <a href="https://www.instagram.com/jac_medialand/" target="_blank" rel="noopener noreferrer" aria-label="JAC MediaLand on Instagram"><FaInstagram /></a>
+              <a href="https://www.linkedin.com/in/jac-medialand-597111409/" target="_blank" rel="noopener noreferrer" aria-label="JAC MediaLand on LinkedIn"><FaLinkedinIn /></a>
+              <a href="https://www.facebook.com/profile.php?id=61586776786162" target="_blank" rel="noopener noreferrer" aria-label="JAC MediaLand on Facebook"><FaFacebookF /></a>
+              <a href="https://x.com/vjcharles_off" target="_blank" rel="noopener noreferrer" aria-label="JAC MediaLand on X"><FaXTwitter /></a>
+              <a href="https://wa.me/917338891367" target="_blank" rel="noopener noreferrer" aria-label="Contact JAC MediaLand on WhatsApp"><FaWhatsapp /></a>
             </div>
           </div>
 
