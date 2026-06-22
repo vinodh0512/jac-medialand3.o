@@ -48,10 +48,10 @@ export default function Navbar() {
       <nav aria-label="Primary navigation">
         <div className="nav-inner">
           <Link to="/" className="logo">
-            <img className="logo-mark" src={logoImageDark} alt="JAC Media Land Logo" />
+            <img className="logo-mark" src={logoImageDark} alt="JAC MediaLand Logo" />
             <span>
-              <span className="logo-text">JAC Media Land</span>
-              <span className="logo-sub">making sense</span>
+              <span className="logo-text">JAC MediaLand</span>
+              <span className="logo-sub">IT solutions</span>
             </span>
           </Link>
 
