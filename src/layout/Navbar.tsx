@@ -51,7 +51,7 @@ export default function Navbar() {
             <img className="logo-mark" src={logoImageDark} alt="JAC MediaLand Logo" />
             <span>
               <span className="logo-text">JAC MediaLand</span>
-              <span className="logo-sub">IT solutions</span>
+              <span className="logo-sub">IT Solutions</span>
             </span>
           </Link>
 
