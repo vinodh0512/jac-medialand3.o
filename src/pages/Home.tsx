@@ -58,11 +58,11 @@ export default function Home() {
         
         <div className="hero-inner-split">
           <div className="hero-content-left">
-            <ScrollReveal direction="up" delay={100}>
+            {/* <ScrollReveal direction="up" delay={100}>
               <span className="hero-eyebrow-pill">
                 JAC MediaLand
               </span>
-            </ScrollReveal>
+            </ScrollReveal> */}
             
             <ScrollReveal direction="up" delay={200}>
               <h1 className="hero-heading-left">
