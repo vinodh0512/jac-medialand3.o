@@ -1,108 +1,106 @@
-const CACHE_NAME = 'jac-media-v1';
+﻿// JAC MediaLand Service Worker - Cache-First + Streaming Video
+const CACHE_VERSION = 'v5';
+const STATIC_CACHE  = 'jac-static-v5';
+const BUNDLE_CACHE  = 'jac-bundle-v5';
+const VIDEO_CACHE   = 'jac-video-v5';
+const FONT_CACHE    = 'jac-font-v5';
 
-// Static resources to cache immediately upon service worker install
-const PRE_CACHE_RESOURCES = [
-  '/',
-  '/index.html',
-  '/favicon.svg'
-];
+const PRECACHE_URLS = ['/', '/index.html', '/favicon.webp', '/favicon.svg'];
 
-// Install event - Cache the shell immediately
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(PRE_CACHE_RESOURCES))
+    caches.open(STATIC_CACHE)
+      .then((cache) => cache.addAll(PRECACHE_URLS))
       .then(() => self.skipWaiting())
   );
 });
 
-// Activate event - Delete old caches
 self.addEventListener('activate', (event) => {
+  const KEEP = [STATIC_CACHE, BUNDLE_CACHE, VIDEO_CACHE, FONT_CACHE];
   event.waitUntil(
-    caches.keys().then((keys) => {
-      return Promise.all(
-        keys.map((key) => {
-          if (key !== CACHE_NAME) {
-            return caches.delete(key);
-          }
-        })
-      );
-    }).then(() => self.clients.claim())
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => !KEEP.includes(k)).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
   );
 });
 
-// Fetch event - Cache interception and resolution
 self.addEventListener('fetch', (event) => {
-  // Only handle standard GET requests
   if (event.request.method !== 'GET') return;
-
   const url = new URL(event.request.url);
+  if (url.pathname.startsWith('/v1/')) return;
+  if (url.hostname.includes('localhost') && (url.pathname.includes('hot-update') || url.pathname.includes('@vite'))) return;
 
-  // CMS and other cross-origin API responses own their own cache policy.
-  if (url.origin !== self.location.origin || url.pathname.startsWith('/v1/')) {
-    return;
+  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
+    event.respondWith(cacheFirst(event.request, FONT_CACHE)); return;
   }
-
-  // Bypass service worker for development HMR / WebSocket connections
-  if (
-    url.hostname.includes('localhost') && 
-    (url.pathname.includes('hot-update') || url.pathname.includes('@vite'))
-  ) {
-    return;
+  if (url.pathname.endsWith('.mp4') || url.pathname.includes('/videos/')) {
+    event.respondWith(handleVideo(event.request)); return;
   }
-
-  // Bypass cache for large video range requests (Vite handles this differently)
-  if (url.pathname.endsWith('.mp4') || url.pathname.includes('/video/')) {
-    return;
+  if (url.pathname.match(/\.(png|jpg|jpeg|gif|svg|webp|ico|avif)$/i)) {
+    event.respondWith(cacheFirst(event.request, STATIC_CACHE)); return;
   }
-
-  // Check if it is a static asset (images, fonts) -> Cache First
-  const isStaticAsset = 
-    url.pathname.match(/\.(png|jpg|jpeg|gif|svg|webp|ico|woff2?|ttf|eot)$/) ||
-    url.pathname.includes('/assets/');
-
-  if (isStaticAsset) {
-    event.respondWith(
-      caches.match(event.request).then((cachedResponse) => {
-        if (cachedResponse) {
-          return cachedResponse;
-        }
-
-        return fetch(event.request).then((networkResponse) => {
-          if (!networkResponse || networkResponse.status !== 200) {
-            return networkResponse;
-          }
-
-          const responseToCache = networkResponse.clone();
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(event.request, responseToCache);
-          });
-
-          return networkResponse;
-        }).catch(() => {
-          // Silent fallback on network failures
-        });
-      })
-    );
-  } else {
-    // For HTML, main bundle JS, CSS -> Stale While Revalidate
-    // Loads from cache instantly, but runs network fetch in background to refresh cache.
-    event.respondWith(
-      caches.match(event.request).then((cachedResponse) => {
-        const fetchPromise = fetch(event.request).then((networkResponse) => {
-          if (networkResponse && networkResponse.status === 200) {
-            const responseToCache = networkResponse.clone();
-            caches.open(CACHE_NAME).then((cache) => {
-              cache.put(event.request, responseToCache);
-            });
-          }
-          return networkResponse;
-        }).catch(() => {
-          // Return offline fallback if no connection and not cached
-        });
-
-        return cachedResponse || fetchPromise;
-      })
-    );
+  if (url.pathname.match(/\.(woff2?|ttf|eot|otf)$/i)) {
+    event.respondWith(cacheFirst(event.request, FONT_CACHE)); return;
   }
+  if (url.pathname.match(/\.(js|css)$/i) && url.pathname.includes('/assets/')) {
+    event.respondWith(cacheFirst(event.request, BUNDLE_CACHE)); return;
+  }
+  event.respondWith(staleWhileRevalidate(event.request, STATIC_CACHE));
 });
+
+async function cacheFirst(request, cacheName) {
+  const cached = await caches.match(request);
+  if (cached) return cached;
+  try {
+    const networkResponse = await fetch(request);
+    if (networkResponse && networkResponse.status === 200) {
+      const cache = await caches.open(cacheName);
+      cache.put(request, networkResponse.clone());
+    }
+    return networkResponse;
+  } catch { return new Response('', { status: 503 }); }
+}
+
+async function staleWhileRevalidate(request, cacheName) {
+  const cache = await caches.open(cacheName);
+  const cached = await cache.match(request);
+  const fetchPromise = fetch(request).then((r) => {
+    if (r && r.status === 200) cache.put(request, r.clone());
+    return r;
+  }).catch(() => undefined);
+  return cached || fetchPromise;
+}
+
+async function handleVideo(request) {
+  const cache = await caches.open(VIDEO_CACHE);
+  const rangeHeader = request.headers.get('Range');
+  const cachedFull = await cache.match(new Request(request.url));
+  if (cachedFull) {
+    if (rangeHeader) return makeRangeResponse(cachedFull, rangeHeader);
+    return cachedFull;
+  }
+  try {
+    const fullRequest = new Request(request.url, { headers: {}, mode: 'cors', credentials: request.credentials });
+    const networkResponse = await fetch(fullRequest);
+    if (networkResponse && networkResponse.status === 200) {
+      cache.put(new Request(request.url), networkResponse.clone());
+    }
+    if (rangeHeader) return fetch(request);
+    return networkResponse;
+  } catch { return fetch(request); }
+}
+
+async function makeRangeResponse(fullResponse, rangeHeader) {
+  const arrayBuffer = await fullResponse.arrayBuffer();
+  const totalBytes = arrayBuffer.byteLength;
+  const match = rangeHeader.match(/bytes=(\d+)-(\d*)/);
+  if (!match) return new Response(arrayBuffer, { status: 200, headers: fullResponse.headers });
+  const start = parseInt(match[1], 10);
+  const end   = match[2] ? parseInt(match[2], 10) : totalBytes - 1;
+  const body  = arrayBuffer.slice(start, end + 1);
+  const headers = new Headers(fullResponse.headers);
+  headers.set('Content-Range',  'bytes ' + start + '-' + end + '/' + totalBytes);
+  headers.set('Content-Length', String(end - start + 1));
+  headers.set('Accept-Ranges',  'bytes');
+  return new Response(body, { status: 206, statusText: 'Partial Content', headers });
+}
