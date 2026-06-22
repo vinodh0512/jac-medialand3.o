@@ -13,7 +13,7 @@ test('creates an encoded WhatsApp enquiry and omits an empty phone number', () =
 
   assert.equal(
     url,
-    'https://wa.me/917338891367?text=Hello+JAC+Media+Land%2C%0A%0AI%27d+like+to+discuss+a+project.%0A%0AName%3A+Priya+Kumar%0AEmail%3A+priya%40example.com%0ASubject%3A+Website+redesign%0AMessage%3A+We+need+a+faster+company+website.'
+    'https://wa.me/917338891367?text=Hello+JAC+MediaLand%2C%0A%0AI%27d+like+to+discuss+a+project.%0A%0AName%3A+Priya+Kumar%0AEmail%3A+priya%40example.com%0ASubject%3A+Website+redesign%0AMessage%3A+We+need+a+faster+company+website.'
   );
 });
 

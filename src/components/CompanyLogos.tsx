@@ -23,7 +23,7 @@ export default function CompanyLogo({ name, isMarquee = false }: LogoProps) {
     alignItems: 'center',
     justifyContent: isMarquee ? 'flex-start' : 'center',
     gap: '10px',
-    color: '#1a1a1a',
+    color: 'var(--black)',
     height: '100%',
     width: '100%',
     padding: isMarquee ? '0 8px' : '0'
@@ -33,7 +33,7 @@ export default function CompanyLogo({ name, isMarquee = false }: LogoProps) {
     case 'What Clicks':
       return (
         <div style={containerStyle}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '28px', height: '28px', borderRadius: '6px', background: 'rgba(249, 115, 22, 0.1)', color: 'var(--orange)', flexShrink: 0 }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '28px', height: '28px', borderRadius: '6px', background: 'rgba(var(--orange-rgb), 0.1)', color: 'var(--orange)', flexShrink: 0 }}>
             <FiMousePointer size={14} style={{ transform: 'rotate(90deg)' }} />
           </div>
           <span style={{ fontWeight: 800, fontSize: '13.5px', letterSpacing: '-0.3px', fontFamily: "'Syne', sans-serif" }}>What<span style={{ color: 'var(--orange)' }}>Clicks</span></span>

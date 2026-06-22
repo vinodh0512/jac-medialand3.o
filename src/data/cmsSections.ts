@@ -121,7 +121,7 @@ export const fallbackPrograms: ProgramItem[] = [
 export const fallbackCareerOpenings: CareerOpeningItem[] = [
   {
     slug: 'talent-network',
-    title: 'Join our Talent Network',
+    title: 'Apply for Jobs',
     department: 'Future Opportunities',
     location: 'Erode, Tamil Nadu / Flexible',
     employmentType: 'General Application',

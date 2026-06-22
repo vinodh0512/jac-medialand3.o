@@ -93,7 +93,7 @@ const StyledWrapper = styled.div<{ $theme: string }>`
     width: 8%;
     height: 24%;
     /* Vibrant brand orange, perfectly visible on both white and dark backgrounds */
-    background: #f97316;
+    background: var(--orange);
     position: absolute;
     left: 50%;
     top: 30%;

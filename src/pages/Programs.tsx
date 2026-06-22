@@ -34,58 +34,88 @@ export default function Programs() {
   const upcomingPrograms = programs.filter((program) => program.kind === 'upcoming');
 
   return (
-    <main className="page programs-page" style={{ display: 'block' }}>
-      <section className="programs-hero">
-        <div className="programs-container">
-          <ScrollReveal direction="up" delay={100}>
-            <div className="programs-hero-content">
-              <span className="chip">Education & Career Pathways</span>
-              <h1>Our <span>Programs</span></h1>
-              <p className="programs-hero-tagline">Grow Skills. Build Careers.</p>
-              <p className="programs-hero-description">Unlock your potential with immersive learning experiences, expert guidance, and real-world projects that help your portfolio stand out.</p>
-            </div>
+    <main className="page prg-page" style={{ display: 'block' }}>
+      
+      {/* ── HERO ──────────────────────────────────────────────── */}
+      <section className="prg-hero">
+        <div className="prg-hero-inner">
+          <ScrollReveal direction="up" delay={60}>
+            <span className="prg-badge">
+              <span className="prg-badge-dot" />
+              Education & Career Pathways
+            </span>
+          </ScrollReveal>
+
+          <ScrollReveal direction="up" delay={120}>
+            <h1 className="prg-hero-title">
+              Grow Skills.<br />
+              <span className="prg-hero-title-accent">Build Careers.</span>
+            </h1>
+          </ScrollReveal>
+
+          <ScrollReveal direction="up" delay={180}>
+            <p className="prg-hero-sub">
+              Unlock your potential with immersive learning experiences, expert guidance,
+              and real-world projects that help your portfolio stand out.
+            </p>
           </ScrollReveal>
         </div>
+
+        {/* Decorative grid background */}
+        <div className="prg-hero-grid" aria-hidden="true" />
       </section>
 
-      <section className="programs-showcase">
-        <div className="programs-container">
-          <ScrollReveal direction="up" delay={100}>
-            <div className="programs-section-heading">
-              <div>
-                <span className="chip">Open Opportunity</span>
-                <h2>Start building your future today.</h2>
+      {/* ── ACTIVE PROGRAM SHOWCASE ───────────────────────────── */}
+      <section className="prg-section prg-white-bg">
+        <div className="prg-container">
+          <ScrollReveal direction="up" delay={60}>
+            <div className="prg-sec-header">
+              <div className="prg-sec-header-left">
+                <span className="prg-label">Open Opportunity</span>
+                <h2 className="prg-sec-title">Start building your future today.</h2>
               </div>
-              <p>Our active internship gives students and freshers practical exposure across digital disciplines.</p>
+              <p className="prg-sec-description">Our active internship gives students and freshers practical exposure across digital disciplines.</p>
             </div>
           </ScrollReveal>
 
-          <ScrollReveal direction="up" delay={150}>
-            <Link to={activeProgram.path ?? '/programs/internship'} className="featured-program">
-              <div className="featured-program-image">
+          <ScrollReveal direction="up" delay={120}>
+            <div className="prg-featured-card">
+              <div className="prg-featured-image-col">
                 <img src={programImages[activeProgram.imageKey ?? 'internship'] ?? internshipProgram} alt={activeProgram.title} />
-                <span className="program-status program-status-open">{activeProgram.launch}</span>
+                <span className="prg-status-badge prg-status-open">{activeProgram.launch}</span>
               </div>
-              <div className="featured-program-content">
-                <span className="featured-program-eyebrow"><FiBookOpen aria-hidden="true" /> Learn by doing</span>
-                <h2>{activeProgram.title}</h2>
-                <p>{activeProgram.description}</p>
-                <div className="featured-program-meta">
-                  <span><FiBriefcase aria-hidden="true" /> Real project experience</span>
-                  <span><FiUsers aria-hidden="true" /> Expert mentorship</span>
-                  <span><FiAward aria-hidden="true" /> Completion certificate</span>
+              
+              <div className="prg-featured-content-col">
+                <span className="prg-featured-eyebrow">
+                  <FiBookOpen aria-hidden="true" /> Learn by doing
+                </span>
+                <h3 className="prg-featured-title">{activeProgram.title}</h3>
+                <p className="prg-featured-desc">{activeProgram.description}</p>
+                
+                <div className="prg-featured-meta">
+                  <div className="prg-meta-pill"><FiBriefcase aria-hidden="true" /> <span>Real project experience</span></div>
+                  <div className="prg-meta-pill"><FiUsers aria-hidden="true" /> <span>Expert mentorship</span></div>
+                  <div className="prg-meta-pill"><FiAward aria-hidden="true" /> <span>Completion certificate</span></div>
                 </div>
-                <span className="featured-program-action">View program details <FiArrowRight aria-hidden="true" /></span>
+                
+                <div className="prg-featured-action">
+                  <Link to={activeProgram.path ?? '/programs/internship'} className="prg-btn-brutal">
+                    View Program Details <FiArrowRight size={16} />
+                  </Link>
+                </div>
               </div>
-            </Link>
+            </div>
           </ScrollReveal>
 
-          <div className="programs-benefits">
+          {/* ── BENEFITS GRID ────────────────────────────────────── */}
+          <div className="prg-benefits-grid">
             {learningBenefits.map((benefit, index) => (
               <ScrollReveal key={benefit.title} direction="up" delay={index * 80}>
-                <article className="program-benefit-card">
-                  <span aria-hidden="true">{benefit.icon}</span>
-                  <div>
+                <article className="prg-benefit-card">
+                  <span className="prg-benefit-icon-wrap" aria-hidden="true">
+                    {benefit.icon}
+                  </span>
+                  <div className="prg-benefit-card-copy">
                     <h3>{benefit.title}</h3>
                     <p>{benefit.description}</p>
                   </div>
@@ -96,30 +126,37 @@ export default function Programs() {
         </div>
       </section>
 
-      <section className="upcoming-programs">
-        <div className="programs-container">
-          <ScrollReveal direction="up" delay={100}>
-            <div className="programs-section-heading">
-              <div>
-                <span className="chip">Coming Next</span>
-                <h2>More pathways are on the way.</h2>
+      {/* ── UPCOMING PROGRAMS ─────────────────────────────────── */}
+      <section className="prg-section prg-gray-bg">
+        <div className="prg-container">
+          <ScrollReveal direction="up" delay={60}>
+            <div className="prg-sec-header">
+              <div className="prg-sec-header-left">
+                <span className="prg-label">Coming Next</span>
+                <h2 className="prg-sec-title">More pathways are on the way.</h2>
               </div>
-              <p>Focused programs designed to turn curiosity into practical, career-ready ability.</p>
+              <p className="prg-sec-description">Focused programs designed to turn curiosity into practical, career-ready ability.</p>
             </div>
           </ScrollReveal>
 
-          <div className="upcoming-programs-grid">
+          <div className="prg-upcoming-grid">
             {upcomingPrograms.map((program, index) => (
               <ScrollReveal key={program.title} direction="up" delay={index * 100}>
-                <article className="upcoming-program-card">
-                  <div className="upcoming-program-image">
+                <article className="prg-upcoming-card">
+                  <div className="prg-upcoming-image-wrap">
                     <img src={programImages[program.imageKey ?? ''] ?? heroIllustration} alt="" aria-hidden="true" />
-                    <span className="program-status">Coming Soon</span>
+                    <span className="prg-status-badge">Coming Soon</span>
                   </div>
-                  <div className="upcoming-program-content">
-                    <span className="upcoming-program-icon" aria-hidden="true">{program.imageKey === 'design' ? <FiLayers /> : <FiCode />}</span>
-                    <div>
-                      <span className="upcoming-program-launch"><FiClock aria-hidden="true" /> {program.launch}</span>
+                  <div className="prg-upcoming-card-body">
+                    <div className="prg-upcoming-card-header">
+                      <span className="prg-upcoming-icon" aria-hidden="true">
+                        {program.imageKey === 'design' ? <FiLayers /> : <FiCode />}
+                      </span>
+                      <span className="prg-upcoming-launch">
+                        <FiClock aria-hidden="true" /> {program.launch}
+                      </span>
+                    </div>
+                    <div className="prg-upcoming-copy">
                       <h3>{program.title}</h3>
                       <p>{program.description}</p>
                     </div>
@@ -130,6 +167,7 @@ export default function Programs() {
           </div>
         </div>
       </section>
+
     </main>
   );
 }

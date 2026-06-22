@@ -27,11 +27,15 @@ export default function Services() {
                   Strategy, design, technology, and marketing working together to move your business from idea to measurable impact.
                 </p>
                 <div className="services-hero-actions">
-                  <Link to="/contact" className="services-primary-action">
-                    Discuss your project
-                    <FiArrowRight aria-hidden="true" />
+                  <Link to="/contact" className="btn-3d btn-3d-secondary">
+                    <span className="button_top" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                      Discuss your project
+                      <FiArrowRight aria-hidden="true" />
+                    </span>
                   </Link>
-                  <a href="#service-catalogue" className="services-secondary-action">Explore services</a>
+                  <a href="#service-catalogue" className="btn-3d">
+                    <span className="button_top">Explore services</span>
+                  </a>
                 </div>
               </div>
             </ScrollReveal>
@@ -120,9 +124,11 @@ export default function Services() {
                 <span className="services-section-label">Not sure where to start?</span>
                 <h2>Tell us the outcome you need. We'll shape the right service mix.</h2>
               </div>
-              <Link to="/contact" className="services-primary-action">
-                Start a conversation
-                <FiArrowRight aria-hidden="true" />
+              <Link to="/contact" className="btn-3d btn-3d-secondary">
+                <span className="button_top" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                  Start a conversation
+                  <FiArrowRight aria-hidden="true" />
+                </span>
               </Link>
             </div>
           </ScrollReveal>

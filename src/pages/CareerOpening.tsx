@@ -44,9 +44,13 @@ export default function CareerOpening() {
               <span>{accepting ? 'Applications open' : 'Applications closed'}</span>
               <strong>{opening.salary || 'Compensation discussed during the process'}</strong>
               {accepting ? (
-                <a className="services-primary-action" href="#apply">{general ? 'Introduce yourself' : 'Apply for this opportunity'}</a>
+                <a className="btn-3d btn-3d-secondary" href="#apply">
+                  <span className="button_top">{general ? 'Introduce yourself' : 'Apply for this opportunity'}</span>
+                </a>
               ) : (
-                <Link className="services-primary-action" to="/careers">See other opportunities</Link>
+                <Link className="btn-3d btn-3d-secondary" to="/careers">
+                  <span className="button_top">See other opportunities</span>
+                </Link>
               )}
             </aside>
           </div>
@@ -64,7 +68,13 @@ export default function CareerOpening() {
       <section className="career-apply-section" id="apply">
         <div className="wrap careers-container">
           {accepting ? <CareerApplicationForm opening={opening} /> : (
-            <div className="career-closed-card"><h2>This opportunity is no longer accepting applications.</h2><p>Explore other openings or join our talent network for future opportunities.</p><Link className="services-primary-action" to="/careers">View careers</Link></div>
+            <div className="career-closed-card">
+              <h2>This opportunity is no longer accepting applications.</h2>
+              <p>Explore other openings or apply for jobs for future opportunities.</p>
+              <Link className="btn-3d btn-3d-secondary" to="/careers">
+                <span className="button_top">View careers</span>
+              </Link>
+            </div>
           )}
         </div>
       </section>

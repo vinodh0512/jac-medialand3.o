@@ -13,10 +13,12 @@ interface SpaceVideoPlayerProps {
   title: string;
   /** Video quality (default: 'auto') */
   quality?: number | 'auto';
+  /** Whether the video should autoplay (default: false) */
+  autoPlay?: boolean;
 }
 
 
-export default function SpaceVideoPlayer({ src, cloudinaryPublicId, title, quality = 'auto' }: SpaceVideoPlayerProps) {
+export default function SpaceVideoPlayer({ src, cloudinaryPublicId, title, quality = 'auto', autoPlay = false }: SpaceVideoPlayerProps) {
   // Resolve final video source: Cloudinary public ID takes priority over a plain src
   const resolvedSrc = cloudinaryPublicId
     ? cloudinaryVideoUrl(cloudinaryPublicId, { quality, format: 'auto' })
@@ -30,16 +32,22 @@ export default function SpaceVideoPlayer({ src, cloudinaryPublicId, title, quali
   const [isMuted, setIsMuted] = useState(false);
   const [progress, setProgress] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
+  const [isLoading, setIsLoading] = useState(autoPlay);
 
   const togglePlay = () => {
     if (!videoRef.current) return;
     if (isPlaying) {
       videoRef.current.pause();
       setIsPlaying(false);
+      setIsLoading(false);
     } else {
+      setIsLoading(true);
       videoRef.current.play().then(() => {
         setIsPlaying(true);
-      }).catch(err => console.log("Play interrupted:", err));
+      }).catch(err => {
+        console.log("Play interrupted:", err);
+        setIsLoading(false);
+      });
     }
   };
 
@@ -95,20 +103,45 @@ export default function SpaceVideoPlayer({ src, cloudinaryPublicId, title, quali
 
     // Reset playing state if src changes
     setIsPlaying(false);
+    setIsLoading(autoPlay);
     setCurrentTime(0);
     setProgress(0);
 
     const handleVideoPlay = () => setIsPlaying(true);
     const handleVideoPause = () => setIsPlaying(false);
+    const handleWaiting = () => setIsLoading(true);
+    const handlePlaying = () => setIsLoading(false);
+    const handleSeeking = () => setIsLoading(true);
+    const handleSeeked = () => setIsLoading(false);
+    const handleCanPlay = () => setIsLoading(false);
+    const handleLoadStart = () => setIsLoading(true);
 
     video.addEventListener('play', handleVideoPlay);
     video.addEventListener('pause', handleVideoPause);
+    video.addEventListener('waiting', handleWaiting);
+    video.addEventListener('playing', handlePlaying);
+    video.addEventListener('seeking', handleSeeking);
+    video.addEventListener('seeked', handleSeeked);
+    video.addEventListener('canplay', handleCanPlay);
+    video.addEventListener('loadstart', handleLoadStart);
+
+    if (autoPlay) {
+      video.play().then(() => {
+        setIsPlaying(true);
+      }).catch(err => console.log("Autoplay failed:", err));
+    }
 
     return () => {
       video.removeEventListener('play', handleVideoPlay);
       video.removeEventListener('pause', handleVideoPause);
+      video.removeEventListener('waiting', handleWaiting);
+      video.removeEventListener('playing', handlePlaying);
+      video.removeEventListener('seeking', handleSeeking);
+      video.removeEventListener('seeked', handleSeeked);
+      video.removeEventListener('canplay', handleCanPlay);
+      video.removeEventListener('loadstart', handleLoadStart);
     };
-  }, [resolvedSrc]);
+  }, [resolvedSrc, autoPlay]);
 
   return (
     <div 
@@ -129,12 +162,20 @@ export default function SpaceVideoPlayer({ src, cloudinaryPublicId, title, quali
       />
 
       {/* CUSTOM OVERLAY PLAY BUTTON */}
-      <div className={`space-video-overlay ${isPlaying ? 'fade-out' : 'fade-in'}`}>
+      <div className={`space-video-overlay ${isPlaying ? 'fade-out' : 'fade-in'}`} style={isLoading ? { display: 'none' } : undefined}>
         <div className="space-video-play-btn">
           <FiPlay size={30} style={{ marginLeft: isPlaying ? '0' : '4px', fill: 'currentColor' }} />
         </div>
         <span className="space-video-overlay-title">{title}</span>
       </div>
+
+      {/* LOADING SPINNER OVERLAY */}
+      {isLoading && (
+        <div className="space-video-loader-overlay">
+          <div className="space-video-spinner"></div>
+          <span className="space-video-loader-text">Loading Video...</span>
+        </div>
+      )}
 
       {/* SLEEK GLASSMORPHIC CONTROLS */}
       <div 

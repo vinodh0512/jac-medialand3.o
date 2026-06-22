@@ -103,7 +103,9 @@ export default function Contact() {
                     <FiCheckCircle aria-hidden="true" />
                     <h3>Continue in WhatsApp</h3>
                     <p>{status}</p>
-                    <button type="button" onClick={() => setStatus('')}>Edit enquiry</button>
+                    <button type="button" className="btn-3d" onClick={() => setStatus('')}>
+                      <span className="button_top">Edit enquiry</span>
+                    </button>
                   </div>
                 ) : (
                   <form className="contact-form" onSubmit={handleSubmit}>
@@ -126,7 +128,11 @@ export default function Contact() {
                     <label htmlFor="contact-message">What outcome do you need? *
                       <textarea id="contact-message" name="message" required rows={6} placeholder="Share your goal, current challenge, timeline, or anything useful for our first conversation." value={formData.message} onChange={(event) => setFormData({ ...formData, message: event.target.value })} />
                     </label>
-                    <button type="submit" className="contact-submit">Continue in WhatsApp <FiSend aria-hidden="true" /></button>
+                    <button type="submit" className="btn-3d btn-3d-secondary contact-submit" style={{ width: '100%' }}>
+                      <span className="button_top" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '8px', width: '100%', padding: '14px 28px' }}>
+                        Continue in WhatsApp <FiSend aria-hidden="true" />
+                      </span>
+                    </button>
                   </form>
                 )}
               </div>

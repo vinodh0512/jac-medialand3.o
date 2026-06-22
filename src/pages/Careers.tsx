@@ -4,172 +4,221 @@ import {
   FiAward,
   FiBookOpen,
   FiBriefcase,
+  FiCheck,
   FiClock,
   FiCoffee,
   FiCompass,
-  FiMapPin,
+  FiHeart,
+  FiTrendingUp,
   FiUsers,
-  FiZap
+  FiZap,
 } from 'react-icons/fi';
 import ScrollReveal from '../components/ScrollReveal';
-import CareerApplicationForm from '../components/CareerApplicationForm';
-import { useCmsCollectionState } from '../api/useCmsCollection';
-import {
-  careerOpeningPath,
-  isCareerOpeningAcceptingApplications,
-  isGeneralCareerOpening
-} from '../data/careers';
-import { fallbackCareerOpenings, type CareerOpeningItem } from '../data/cmsSections';
 
 const benefits = [
-  { Icon: FiClock, title: 'Flexible work hours', description: 'Do your best work with a rhythm that supports focus and responsibility.' },
-  { Icon: FiBookOpen, title: 'Continuous learning', description: 'Build practical skills through real work, feedback, and shared knowledge.' },
-  { Icon: FiAward, title: 'Growth with recognition', description: 'Strong work is noticed, discussed clearly, and rewarded fairly.' },
-  { Icon: FiCoffee, title: 'Human-centered culture', description: 'Supportive teammates, honest conversations, and room to be yourself.' }
+  { Icon: FiClock,     title: 'Flexible work hours',      description: 'Do your best work with a rhythm that supports focus and responsibility.' },
+  { Icon: FiBookOpen,  title: 'Continuous learning',       description: 'Build practical skills through real work, feedback, and shared knowledge.' },
+  { Icon: FiAward,     title: 'Growth with recognition',   description: 'Strong work is noticed, discussed clearly, and rewarded fairly.' },
+  { Icon: FiCoffee,    title: 'Human-centered culture',    description: 'Supportive teammates, honest conversations, and room to be yourself.' },
+  { Icon: FiHeart,     title: 'Inclusive environment',     description: 'Every voice matters here — diversity of thought makes our work stronger.' },
+  { Icon: FiTrendingUp,title: 'Career trajectory',        description: 'We invest in your growth with clear paths, mentorship and real opportunities.' },
 ];
 
-const values = [
-  { Icon: FiCompass, title: 'Curiosity before certainty', description: 'We ask better questions before rushing into solutions.' },
-  { Icon: FiUsers, title: 'Collaborate without ego', description: 'Good ideas can come from anywhere, and credit is shared.' },
-  { Icon: FiZap, title: 'Make useful progress', description: 'We value steady, visible improvement over empty busyness.' }
+const habits = [
+  {
+    num: '01',
+    title: 'Curiosity before certainty',
+    desc: 'We ask better questions before rushing into solutions.',
+    icon: FiCompass,
+  },
+  {
+    num: '02',
+    title: 'Collaborate without ego',
+    desc: 'Good ideas can come from anywhere, and credit is shared.',
+    icon: FiUsers,
+  },
+  {
+    num: '03',
+    title: 'Make useful progress',
+    desc: 'We value steady, visible improvement over empty busyness.',
+    icon: FiZap,
+  },
 ];
 
-const hiringSteps = ['Share your profile', 'Intro conversation', 'Practical discussion', 'Mutual decision'];
+const hiringSteps = [
+  { num: '01', label: 'Share your profile',      desc: 'Send us your work, background, or anything that represents you best.' },
+  { num: '02', label: 'Intro conversation',       desc: "A short call to understand what drives you and what you're looking for." },
+  { num: '03', label: 'Practical discussion',     desc: 'A real problem, together — no gotchas, just genuine thinking.' },
+  { num: '04', label: 'Mutual decision',          desc: "We both decide if it's the right fit, together and openly." },
+];
+
+
 
 export default function Careers() {
-  const { items: openings, loading } = useCmsCollectionState<CareerOpeningItem>('careerOpenings', fallbackCareerOpenings);
-  const activeOpenings = openings.filter((opening) => isCareerOpeningAcceptingApplications(opening));
-  const talentNetwork = activeOpenings.find(isGeneralCareerOpening);
-  const roleOpenings = activeOpenings.filter((opening) => !isGeneralCareerOpening(opening));
-  const orderedOpenings = [...roleOpenings, ...(talentNetwork ? [talentNetwork] : [])];
-  const statusLabel = loading
-    ? 'Checking opportunities'
-    : roleOpenings.length
-      ? `${roleOpenings.length} open ${roleOpenings.length === 1 ? 'opportunity' : 'opportunities'}`
-      : talentNetwork
-        ? 'Talent network open'
-        : 'No current openings';
-
   return (
     <main className="page careers-page" style={{ display: 'block' }}>
-      <section className="careers-hero">
-        <div className="wrap careers-container">
-          <div className="careers-hero-layout">
-            <ScrollReveal direction="up" delay={60}>
-              <div className="careers-hero-copy">
-                <span className="chip">Careers at JAC MediaLand</span>
-                <h1>Do meaningful work with people who care about the details.</h1>
-                <p>We&apos;re a growing team of designers, engineers, and creators who value curiosity, dependable execution, and learning together.</p>
-                <div className="careers-actions">
-                  <a href="#apply" className="services-primary-action">Join our talent network <FiArrowRight aria-hidden="true" /></a>
-                  <a href="#culture" className="services-secondary-action">Explore our culture</a>
-                </div>
-              </div>
-            </ScrollReveal>
-            <ScrollReveal direction="up" delay={140}>
-              <div className="careers-hero-panel">
-                <span className="careers-status"><i />{statusLabel}</span>
-                <FiBriefcase aria-hidden="true" />
-                <h2>We hire for potential, craft, and how you work with others.</h2>
-                <p>{talentNetwork ? 'No suitable role right now? Join our talent network and tell us where you can make an impact.' : 'Explore current opportunities and find the role that fits your craft and ambitions.'}</p>
-              </div>
-            </ScrollReveal>
-          </div>
-        </div>
-      </section>
 
-      <OpeningsSection openings={loading ? [] : orderedOpenings} loading={loading} />
-
-      <section className="careers-culture" id="culture">
-        <div className="wrap careers-container">
+      {/* ── HERO ──────────────────────────────────────────────── */}
+      <section className="crp-hero">
+        <div className="crp-hero-inner">
           <ScrollReveal direction="up" delay={60}>
-            <div className="career-section-heading">
-              <div><span className="services-section-label">Life on the team</span><h2>A place to grow your craft and your confidence.</h2></div>
-              <p>We keep the environment supportive, the standards high, and the communication clear.</p>
+            <span className="crp-badge">
+              <span className="crp-badge-dot" />
+              We're Hiring
+            </span>
+          </ScrollReveal>
+
+          <ScrollReveal direction="up" delay={120}>
+            <h1 className="crp-hero-title">
+              Do meaningful work<br />
+              <span className="crp-hero-title-accent">with people who care.</span>
+            </h1>
+          </ScrollReveal>
+
+          <ScrollReveal direction="up" delay={180}>
+            <p className="crp-hero-sub">
+              We're a growing team of designers, engineers, and creators who value curiosity,
+              dependable execution, and learning together.
+            </p>
+          </ScrollReveal>
+
+          <ScrollReveal direction="up" delay={240}>
+            <div className="crp-hero-actions">
+              <Link to="/careers/talent-network" className="crp-btn-primary">
+                Apply for a role <FiArrowRight />
+              </Link>
+              <a href="#how-we-work" className="crp-btn-ghost">
+                How we work ↓
+              </a>
             </div>
           </ScrollReveal>
-          <div className="career-benefits-grid">
-            {benefits.map(({ Icon, title, description }, index) => (
-              <ScrollReveal key={title} direction="up" delay={index * 60}>
-                <article className="career-benefit-card"><span><Icon aria-hidden="true" /></span><h3>{title}</h3><p>{description}</p></article>
+
+          {/* Floating stat pills */}
+          <ScrollReveal direction="up" delay={300}>
+            <div className="crp-hero-stats">
+              <div className="crp-stat-pill"><span>50+</span> Projects delivered</div>
+              <div className="crp-stat-pill"><span>3+</span> Years building</div>
+              <div className="crp-stat-pill"><span>∞</span> Learning ahead</div>
+            </div>
+          </ScrollReveal>
+        </div>
+
+        {/* Decorative grid lines */}
+        <div className="crp-hero-grid" aria-hidden="true" />
+      </section>
+
+      {/* ── HOW WE WORK ───────────────────────────────────────── */}
+      <section className="crp-hww-section" id="how-we-work">
+        <div className="crp-hww-inner">
+          <ScrollReveal direction="up" delay={60}>
+            <div className="crp-hww-header">
+              <span className="crp-label">How we work</span>
+              <h2 className="crp-hww-title">The habits we respect.</h2>
+              <p className="crp-hww-sub">
+                These aren't rules — they're the way good people naturally work when the environment supports it.
+              </p>
+            </div>
+          </ScrollReveal>
+
+          <div className="crp-hww-cards">
+            {habits.map((h, idx) => (
+              <ScrollReveal key={h.num} direction="up" delay={idx * 100}>
+                <div className="crp-hww-card">
+                  <div className="crp-hww-card-top">
+                    <span className="crp-hww-num">{h.num}</span>
+                    <span className="crp-hww-icon-wrap">
+                      <h.icon size={22} />
+                    </span>
+                  </div>
+                  <h3 className="crp-hww-card-title">{h.title}</h3>
+                  <p className="crp-hww-card-desc">{h.desc}</p>
+                  <div className="crp-hww-card-footer">
+                    <span className="crp-hww-arrow">→</span>
+                  </div>
+                </div>
               </ScrollReveal>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="careers-values">
-        <div className="wrap careers-container">
+      {/* ── BENEFITS ──────────────────────────────────────────── */}
+      <section className="crp-benefits-section" id="culture">
+        <div className="crp-benefits-inner">
           <ScrollReveal direction="up" delay={60}>
-            <div className="careers-values-panel">
-              <div className="careers-values-intro"><span className="services-section-label">How we work</span><h2>The habits we respect.</h2></div>
-              <div className="careers-values-grid">
-                {values.map(({ Icon, title, description }) => (
-                  <div className="career-value-item" key={title}><span><Icon aria-hidden="true" /></span><div><h3>{title}</h3><p>{description}</p></div></div>
-                ))}
-              </div>
+            <div className="crp-section-head">
+              <span className="crp-label">Life on the team</span>
+              <h2>A place to grow your craft<br />and your confidence.</h2>
+              <p>We keep the environment supportive, the standards high, and the communication clear.</p>
             </div>
           </ScrollReveal>
-        </div>
-      </section>
 
-      <section className="careers-process">
-        <div className="wrap careers-container">
-          <ScrollReveal direction="up" delay={60}>
-            <div className="career-section-heading"><div><span className="services-section-label">Simple and respectful</span><h2>What the hiring journey looks like.</h2></div></div>
-          </ScrollReveal>
-          <div className="career-process-grid">
-            {hiringSteps.map((step, index) => <div key={step}><span>{String(index + 1).padStart(2, '0')}</span><h3>{step}</h3></div>)}
+          <div className="crp-benefits-grid">
+            {benefits.map(({ Icon, title, description }, i) => (
+              <ScrollReveal key={title} direction="up" delay={i * 60}>
+                <div className="crp-benefit-card">
+                  <span className="crp-benefit-icon"><Icon size={24} /></span>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                  <span className="crp-benefit-check"><FiCheck size={13} /></span>
+                </div>
+              </ScrollReveal>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="career-apply-section" id="apply">
-        <div className="wrap careers-container">
+
+      {/* ── HIRING PROCESS ────────────────────────────────────── */}
+      <section className="crp-process-section">
+        <div className="crp-process-inner">
           <ScrollReveal direction="up" delay={60}>
-            <div className="career-section-heading">
-              <div><span className="services-section-label">Join the talent network</span><h2>Tell us where you can make an impact.</h2></div>
-              <p>If there is not an open role that fits today, share your background and we will keep you in mind for future opportunities.</p>
+            <div className="crp-section-head">
+              <span className="crp-label">Simple and respectful</span>
+              <h2>What the hiring journey looks like.</h2>
+              <p>No mystery, no mind games. Just four honest steps.</p>
             </div>
           </ScrollReveal>
-          <CareerApplicationForm opening={talentNetwork} />
+
+          <div className="crp-process-steps">
+            {hiringSteps.map((step, idx) => (
+              <ScrollReveal key={step.num} direction="up" delay={idx * 90}>
+                <div className="crp-process-step">
+                  <div className="crp-process-step-num">{step.num}</div>
+                  <div className="crp-process-step-body">
+                    <h3>{step.label}</h3>
+                    <p>{step.desc}</p>
+                  </div>
+                  {idx < hiringSteps.length - 1 && (
+                    <div className="crp-process-connector" aria-hidden="true" />
+                  )}
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
         </div>
       </section>
-    </main>
-  );
-}
 
-function OpeningsSection({ openings, loading }: { openings: CareerOpeningItem[]; loading: boolean }) {
-  return (
-    <section className="careers-talent" id="openings" aria-busy={loading}>
-      <div className="wrap careers-container">
-        <div className="career-section-heading">
-          <div><span className="services-section-label">Open opportunities</span><h2>Find the role where you can do your best work.</h2></div>
-          <p>Choose a role or join the talent network. Every application is reviewed by our team.</p>
+      {/* ── BOTTOM CTA ────────────────────────────────────────── */}
+      <section className="crp-cta-section">
+        <div className="crp-cta-inner">
+          <ScrollReveal direction="up" delay={60}>
+            <span className="crp-badge crp-badge-white">
+              <FiBriefcase size={12} />
+              Join the team
+            </span>
+            <h2 className="crp-cta-title">Ready to do work that matters?</h2>
+            <p className="crp-cta-sub">
+              We hire for potential, craft, and how you work with others.<br />
+              Tell us who you are — we'll take it from there.
+            </p>
+            <Link to="/careers/talent-network" className="crp-cta-btn">
+              Apply now <FiArrowRight />
+            </Link>
+          </ScrollReveal>
         </div>
-        {loading && <div className="career-openings-loading" role="status"><span /><div><strong>Checking current opportunities...</strong><small>Loading the latest openings from our team.</small></div></div>}
-        {openings.map((opening, index) => {
-          const general = isGeneralCareerOpening(opening);
-          return (
-            <ScrollReveal key={opening.slug} direction="up" delay={index * 60}>
-              <article className={`careers-talent-card ${general ? 'careers-talent-card-general' : ''}`}>
-                <span className="careers-talent-icon"><FiBriefcase aria-hidden="true" /></span>
-                <div>
-                  <span className="services-section-label">{general ? 'General application' : opening.department || 'Open role'}</span>
-                  <h2>{opening.title}</h2>
-                  <div className="career-opening-card-meta">
-                    <span><FiMapPin aria-hidden="true" />{opening.location}</span>
-                    <span><FiBriefcase aria-hidden="true" />{opening.employmentType}{opening.workplaceType ? ` / ${opening.workplaceType}` : ''}</span>
-                  </div>
-                  <p>{opening.description}</p>
-                </div>
-                <Link to={careerOpeningPath(opening)} className="careers-talent-link">{general ? 'Introduce yourself' : 'View and apply'} <FiArrowRight aria-hidden="true" /></Link>
-              </article>
-            </ScrollReveal>
-          );
-        })}
-        {!loading && !openings.length && <div className="career-closed-card"><h2>No openings are accepting applications right now.</h2><p>Please check back soon for new opportunities.</p></div>}
-      </div>
-    </section>
+      </section>
+
+    </main>
   );
 }

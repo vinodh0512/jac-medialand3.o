@@ -6,7 +6,7 @@ export interface CmsClientOptions {
   timeoutMs?: number;
 }
 
-const SITE_KEY = 'jac-media-land';
+const SITE_KEY = 'jac-medialand';
 
 function configuredBaseUrl(): string {
   return import.meta.env?.VITE_CMS_API_URL || (import.meta.env?.DEV ? 'http://localhost:4000' : 'https://website-1cc5.onrender.com');

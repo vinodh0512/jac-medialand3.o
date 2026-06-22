@@ -12,9 +12,13 @@ export default function NotFound() {
           <p className="section-sub" style={{ marginBottom: '30px', lineHeight: '1.7' }}>
             Use one of the options below to continue exploring JAC MediaLand.
           </p>
-          <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '12px' }}>
-            <Link to="/" className="btn btn-orange">Return Home</Link>
-            <Link to="/contact" className="btn btn-outline">Contact Us</Link>
+          <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '16px' }}>
+            <Link to="/" className="btn-3d btn-3d-secondary">
+              <span className="button_top">Return Home</span>
+            </Link>
+            <Link to="/contact" className="btn-3d">
+              <span className="button_top">Contact Us</span>
+            </Link>
           </div>
         </div>
       </section>

@@ -5,7 +5,7 @@ export default function Hero() {
     <>
       <div className="hero-section">
         {/* Ambient Glowing Background Orbs */}
-        <div style={{ position: 'absolute', top: '-10%', left: '-8%', width: '450px', height: '450px', background: 'rgba(249, 115, 22, 0.09)', borderRadius: '50%', filter: 'blur(120px)', zIndex: 0, pointerEvents: 'none' }} />
+        <div style={{ position: 'absolute', top: '-10%', left: '-8%', width: '450px', height: '450px', background: 'rgba(var(--orange-rgb), 0.09)', borderRadius: '50%', filter: 'blur(120px)', zIndex: 0, pointerEvents: 'none' }} />
         <div style={{ position: 'absolute', bottom: '-15%', right: '-8%', width: '500px', height: '500px', background: 'rgba(99, 102, 241, 0.09)', borderRadius: '50%', filter: 'blur(140px)', zIndex: 0, pointerEvents: 'none' }} />
         <div className="hero-inner">
           <div className="hero-text">

@@ -77,8 +77,8 @@ export default function CareerApplicationForm({ opening }: { opening?: CareerOpe
       <div className="career-application-heading">
         <span><FiSend aria-hidden="true" /></span>
         <div>
-          <span className="services-section-label">{opening && isGeneralCareerOpening(opening) ? 'Talent network' : 'Apply now'}</span>
-          <h2>{opening && !isGeneralCareerOpening(opening) ? `Apply for ${opening.title}` : 'Join our talent network'}</h2>
+          <span className="services-section-label">{opening && isGeneralCareerOpening(opening) ? 'Apply for jobs' : 'Apply now'}</span>
+          <h2>{opening && !isGeneralCareerOpening(opening) ? `Apply for ${opening.title}` : 'Apply for jobs'}</h2>
           <p>Share enough context for us to understand your experience, interests, and the work you want to do next.</p>
         </div>
       </div>
@@ -100,8 +100,10 @@ export default function CareerApplicationForm({ opening }: { opening?: CareerOpe
             </label>
           </div>
           <div className="career-form-actions">
-            <button className="services-primary-action career-submit" disabled={submitting} type="submit">
-              {submitting ? 'Submitting...' : 'Submit application'} <FiArrowRight aria-hidden="true" />
+            <button className="btn-3d btn-3d-secondary career-submit" disabled={submitting} type="submit">
+              <span className="button_top" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                {submitting ? 'Submitting...' : 'Submit application'} <FiArrowRight aria-hidden="true" />
+              </span>
             </button>
             <p>By submitting, you agree to our <Link to="/privacy">Privacy Policy</Link>.</p>
           </div>

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { FiArrowRight, FiBriefcase, FiExternalLink, FiFolder, FiGrid } from 'react-icons/fi';
 import { useCmsCollection } from '../api/useCmsCollection';
 import { fallbackPortfolioProjects, type PortfolioProjectItem } from '../data/cmsSections';
+import ScrollReveal from '../components/ScrollReveal';
 
 const portfolioFilters = [
   { id: 'all', label: 'All work', count: 4 },
@@ -31,22 +32,68 @@ export default function Portfolio() {
 
   return (
     <main className="page portfolio-page" style={{ display: 'block' }}>
-      <section className="portfolio-hero">
-        <div className="wrap portfolio-container">
-          <div className="portfolio-hero-layout">
-            <div className="portfolio-hero-copy">
-              <span className="chip">Deployed projects</span>
-              <h1>Web experiences built and shipped.</h1>
-              <p className="portfolio-sub">Explore the live projects from our current deployment list. More work will be added as the portfolio grows.</p>
-              <a href="#portfolio-work" className="services-primary-action">Explore the work <FiArrowRight aria-hidden="true" /></a>
+      {/* ── HERO ──────────────────────────────────────────────── */}
+      <section className="poh-hero">
+        <div className="wrap poh-container">
+          <div className="poh-hero-layout">
+            
+            <div className="poh-hero-copy">
+              <ScrollReveal direction="up" delay={65}>
+                <span className="poh-badge">
+                  <span className="poh-badge-dot" />
+                  Deployed projects
+                </span>
+              </ScrollReveal>
+              
+              <ScrollReveal direction="up" delay={120}>
+                <h1 className="poh-hero-title">
+                  Web experiences<br />
+                  <span className="poh-hero-title-accent">built and shipped.</span>
+                </h1>
+              </ScrollReveal>
+
+              <ScrollReveal direction="up" delay={180}>
+                <p className="poh-hero-sub">
+                  Explore the live projects from our current deployment list. More work will be added as the portfolio grows.
+                </p>
+              </ScrollReveal>
+
+              <ScrollReveal direction="up" delay={240}>
+                <div className="poh-hero-actions">
+                  <a href="#portfolio-work" className="poh-btn-primary">
+                    Explore the work <FiArrowRight aria-hidden="true" />
+                  </a>
+                </div>
+              </ScrollReveal>
             </div>
-            <div className="portfolio-summary" aria-label="Portfolio overview">
-              <div><FiBriefcase aria-hidden="true" /><strong>04</strong><span>Projects shown</span></div>
-              <div><FiGrid aria-hidden="true" /><strong>04</strong><span>Industries served</span></div>
-              <p>Each project below is included directly from the approved deployed-project list.</p>
-            </div>
+
+            <ScrollReveal direction="left" delay={200} className="poh-summary-wrapper">
+              <div className="poh-summary" aria-label="Portfolio overview">
+                <div className="poh-summary-card">
+                  <div className="poh-summary-card-inner">
+                    <span className="poh-summary-icon"><FiBriefcase aria-hidden="true" /></span>
+                    <strong>04</strong>
+                    <span>Projects shown</span>
+                  </div>
+                </div>
+                <div className="poh-summary-card">
+                  <div className="poh-summary-card-inner">
+                    <span className="poh-summary-icon"><FiGrid aria-hidden="true" /></span>
+                    <strong>04</strong>
+                    <span>Industries served</span>
+                  </div>
+                </div>
+                <p className="poh-summary-note">
+                  Each project below is included directly from the approved deployed-project list.
+                </p>
+              </div>
+            </ScrollReveal>
+
           </div>
         </div>
+
+        {/* Decorative background grid lines */}
+        <div className="poh-hero-grid" aria-hidden="true" />
       </section>
 
       <section className="portfolio-work" id="portfolio-work">
@@ -110,12 +157,24 @@ export default function Portfolio() {
         )}
       </section>
 
-      <section className="portfolio-cta">
-        <div className="wrap portfolio-container">
-          <div className="portfolio-cta-card">
-            <div><span className="services-section-label">Your project could be next</span><h2>Need work that looks good and solves the right problem?</h2><p>Tell us what you're building, changing, or trying to grow. We'll help shape the right approach.</p></div>
-            <Link to="/contact">Discuss your project <FiArrowRight aria-hidden="true" /></Link>
-          </div>
+      <section className="port-cta-section">
+        <div className="wrap port-cta-container">
+          <ScrollReveal direction="up" delay={60}>
+            <div className="port-cta-card">
+              <div className="port-cta-info">
+                <span className="port-cta-label">Your project could be next</span>
+                <h2 className="port-cta-title">Need work that looks good and solves the right problem?</h2>
+                <p className="port-cta-desc">
+                  Tell us what you're building, changing, or trying to grow. We'll help shape the right approach.
+                </p>
+              </div>
+              <div className="port-cta-action">
+                <Link to="/contact" className="port-cta-btn">
+                  Discuss your project <FiArrowRight aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          </ScrollReveal>
         </div>
       </section>
     </main>

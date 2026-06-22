@@ -11,8 +11,8 @@ import {
 
 test('buildCmsUrl creates a versioned public API URL', () => {
   assert.equal(
-    buildCmsUrl('/v1/public/sites/jac-media-land/services', 'http://localhost:4000/'),
-    'http://localhost:4000/v1/public/sites/jac-media-land/services'
+    buildCmsUrl('/v1/public/sites/jac-medialand/services', 'http://localhost:4000/'),
+    'http://localhost:4000/v1/public/sites/jac-medialand/services'
   );
 });
 
@@ -45,7 +45,7 @@ test('submitCmsLead posts the expected public form contract', async () => {
     }
   });
 
-  assert.equal(request.url, 'http://cms.test/v1/public/sites/jac-media-land/forms/contact/submissions');
+  assert.equal(request.url, 'http://cms.test/v1/public/sites/jac-medialand/forms/contact/submissions');
   assert.equal(JSON.parse(request.body ?? '').fields.subject, 'Website');
 });
 
@@ -59,7 +59,7 @@ test('fetchCmsCollection requests a published structured collection', async () =
     }
   });
 
-  assert.equal(requestedUrl, 'http://cms.test/v1/public/sites/jac-media-land/collections/teamMembers');
+  assert.equal(requestedUrl, 'http://cms.test/v1/public/sites/jac-medialand/collections/teamMembers');
   assert.equal(result[0].slug, 'founder');
 });
 
@@ -77,7 +77,7 @@ test('submitCareerApplication posts multipart data without overriding its conten
     }
   });
 
-  assert.equal(request.url, 'http://cms.test/v1/public/sites/jac-media-land/careers/applications');
+  assert.equal(request.url, 'http://cms.test/v1/public/sites/jac-medialand/careers/applications');
   assert.equal(request.body, form);
   assert.equal(request.headers, undefined);
 });

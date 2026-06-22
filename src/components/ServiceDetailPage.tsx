@@ -61,11 +61,15 @@ export default function ServiceDetailPage({ path, serviceOverride, detailOverrid
                 <p className="service-detail-statement">{detail.heroStatement}</p>
                 <p className="service-detail-description">{service.description}</p>
                 <div className="service-detail-actions">
-                  <Link to="/contact" className="services-primary-action">
-                    Start a project
-                    <FiArrowRight aria-hidden="true" />
+                  <Link to="/contact" className="btn-3d btn-3d-secondary">
+                    <span className="button_top" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                      Start a project
+                      <FiArrowRight aria-hidden="true" />
+                    </span>
                   </Link>
-                  <a href="#deliverables" className="services-secondary-action">See deliverables</a>
+                  <a href="#deliverables" className="btn-3d">
+                    <span className="button_top">See deliverables</span>
+                  </a>
                 </div>
               </div>
             </ScrollReveal>

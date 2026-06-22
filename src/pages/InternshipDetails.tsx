@@ -1,193 +1,226 @@
 import { useNavigate } from 'react-router-dom';
 import ScrollReveal from '../components/ScrollReveal';
-import { FiArrowLeft, FiCheck } from 'react-icons/fi';
+import {
+  FiArrowLeft,
+  FiArrowRight,
+  FiCheck,
+  FiCode,
+  FiLayout,
+  FiTrendingUp,
+  FiPenTool,
+  FiBarChart2,
+  FiGlobe,
+  FiMonitor,
+  FiStar,
+  FiMail,
+  FiPhone,
+  FiSend,
+  FiBookOpen,
+  FiBriefcase,
+  FiUsers,
+  FiAward,
+} from 'react-icons/fi';
 import internshipProgram from '../assets/internship_program.jpg';
+
+const domains = [
+  { title: 'Website Development', icon: <FiCode /> },
+  { title: 'UI/UX Design',        icon: <FiLayout /> },
+  { title: 'SEO Marketing',       icon: <FiTrendingUp /> },
+  { title: 'Graphic Design',      icon: <FiPenTool /> },
+  { title: 'Digital Marketing',   icon: <FiBarChart2 /> },
+];
+
+const modes = [
+  { label: 'Offline', icon: <FiMonitor /> },
+  { label: 'Online',  icon: <FiGlobe /> },
+];
+
+const benefits = [
+  { text: 'Real Project Experience',       icon: <FiBriefcase /> },
+  { text: 'Expert Mentorship',             icon: <FiUsers /> },
+  { text: 'Skill Development',             icon: <FiStar /> },
+  { text: 'Certificate of Completion',     icon: <FiAward /> },
+  { text: 'Career Growth Opportunities',   icon: <FiTrendingUp /> },
+];
 
 export default function InternshipDetails() {
   const navigate = useNavigate();
 
-  const domains = [
-    { title: 'Website Development', emoji: '💻' },
-    { title: 'UI/UX Design', emoji: '✨' },
-    { title: 'SEO Marketing', emoji: '🔍' },
-    { title: 'Graphic Design', emoji: '🎨' },
-    { title: 'Digital Marketing', emoji: '📈' }
-  ];
-
-  const benefits = [
-    'Real Project Experience',
-    'Expert Mentorship',
-    'Skill Development',
-    'Certificate of Completion',
-    'Career Growth Opportunities'
-  ];
-
   return (
-    <div className="page" style={{ display: 'block' }}>
-      {/* Hero Section */}
-      <section className="section" style={{ background: 'var(--hero-bg)', padding: '60px 40px', borderBottom: '1px solid var(--card-border)' }}>
-        <div className="wrap" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-          <ScrollReveal direction="up" delay={100}>
-            <span className="chip">JAC MediaLand Dream Zone</span>
+    <main className="intd-page">
+
+      {/* ── HERO ─────────────────────────────────────── */}
+      <section className="intd-hero">
+        <div className="intd-hero-grid" aria-hidden="true" />
+        <div className="intd-hero-inner">
+          <ScrollReveal direction="up" delay={60}>
+            <span className="intd-badge">
+              <span className="intd-badge-dot" />
+              JAC MediaLand Dream Zone
+            </span>
           </ScrollReveal>
-          <ScrollReveal direction="up" delay={150}>
-            <h1 style={{ fontFamily: "'Syne', sans-serif", fontSize: '46px', fontWeight: '800', color: 'var(--black)', margin: 0 }}>Internship Program</h1>
+
+          <ScrollReveal direction="up" delay={120}>
+            <h1 className="intd-hero-title">
+              Internship<br />
+              <span className="intd-hero-title-accent">Program</span>
+            </h1>
           </ScrollReveal>
-          <ScrollReveal direction="up" delay={200}>
-            <p style={{ fontSize: '18px', fontWeight: '600', color: 'var(--orange)' }}>
-              Learn • Grow • Succeed
+
+          <ScrollReveal direction="up" delay={180}>
+            <p className="intd-hero-sub">
+              Learn · Grow · Succeed
             </p>
           </ScrollReveal>
         </div>
       </section>
 
-      {/* Main Details Section */}
-      <main className="section" style={{ padding: '40px 40px 80px' }}>
-        <div className="wrap">
-          
+      {/* ── MAIN CONTENT ─────────────────────────────── */}
+      <section className="intd-section intd-white-bg">
+        <div className="intd-container">
+
           {/* Back Button */}
           <ScrollReveal direction="up" delay={50}>
-            <button 
-              onClick={() => navigate('/programs')} 
-              style={{
-                background: 'transparent',
-                border: 'none',
-                color: 'var(--orange)',
-                fontWeight: '700',
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                padding: '0 0 24px 0',
-                fontSize: '14px',
-                fontFamily: "'Syne', sans-serif"
-              }}
-            >
-              <FiArrowLeft size={18} style={{ strokeWidth: 2.5 }} />
+            <button className="intd-back-btn" onClick={() => navigate('/programs')}>
+              <FiArrowLeft size={17} strokeWidth={2.5} />
               Back to Programs
             </button>
           </ScrollReveal>
 
-          {/* Desktop: Grid showing info on left and image on right. Mobile: Stacks image on top using flex-direction column-reverse */}
-          <div className="split-desktop-reverse" style={{ gap: '60px', alignItems: 'start' }}>
-            
-            {/* Left Side (Desktop): Detailed Program Info */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '28px', flex: 1 }}>
+          {/* Two-column layout */}
+          <div className="intd-layout">
+
+            {/* ── LEFT COLUMN ───────────────── */}
+            <div className="intd-content-col">
+
+              {/* Intro */}
               <ScrollReveal direction="up" delay={150}>
-                <h2 style={{ fontFamily: "'Syne', sans-serif", fontSize: '28px', fontWeight: '800', color: 'var(--black)', marginBottom: '12px' }}>
-                  Shape Your Future Today
-                </h2>
-                <p style={{ fontSize: '15px', color: 'var(--gray-600)', lineHeight: '1.8' }}>
-                  Kickstart your career with hands-on industry experience and expert mentorship at <strong>JAC MediaLand</strong>. Our Internship Program is designed to help students and freshers develop practical skills, work on real-time projects, and gain professional exposure in the digital world.
-                </p>
+                <div className="intd-block">
+                  <span className="intd-eyebrow">
+                    <FiBookOpen aria-hidden="true" /> About the Program
+                  </span>
+                  <h2 className="intd-block-title">Shape Your Future Today</h2>
+                  <p className="intd-body-text">
+                    Kickstart your career with hands-on industry experience and expert mentorship at{' '}
+                    <strong>JAC MediaLand</strong>. Our Internship Program is designed to help students
+                    and freshers develop practical skills, work on real-time projects, and gain
+                    professional exposure in the digital world.
+                  </p>
+                </div>
               </ScrollReveal>
 
-              {/* Domains Offered */}
+              {/* Domains */}
               <ScrollReveal direction="up" delay={200}>
-                <h3 style={{ fontFamily: "'Syne', sans-serif", fontSize: '18px', fontWeight: '700', color: 'var(--black)', marginBottom: '12px' }}>
-                  💻 Internship Domains Offered
-                </h3>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '12px' }}>
-                  {domains.map((domain) => (
-                    <div key={domain.title} style={{
-                      padding: '12px 16px',
-                      background: 'var(--gray-50)',
-                      border: '1px solid var(--card-border)',
-                      borderRadius: '10px',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '10px'
-                    }}>
-                      <span>{domain.emoji}</span>
-                      <span style={{ fontSize: '13.5px', fontWeight: '600', color: 'var(--black)' }}>{domain.title}</span>
-                    </div>
-                  ))}
+                <div className="intd-block">
+                  <span className="intd-eyebrow">
+                    <FiCode aria-hidden="true" /> Internship Domains
+                  </span>
+                  <div className="intd-domains-grid">
+                    {domains.map((d) => (
+                      <div key={d.title} className="intd-domain-pill">
+                        <span className="intd-domain-icon" aria-hidden="true">{d.icon}</span>
+                        <span className="intd-domain-label">{d.title}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </ScrollReveal>
 
-              {/* Modes Offered */}
+              {/* Modes */}
               <ScrollReveal direction="up" delay={250}>
-                <h3 style={{ fontFamily: "'Syne', sans-serif", fontSize: '18px', fontWeight: '700', color: 'var(--black)', marginBottom: '8px' }}>
-                  🌐 Available Modes
-                </h3>
-                <p style={{ fontSize: '14.5px', color: 'var(--gray-600)' }}>
-                  We support both <strong>Offline</strong> and <strong>Online</strong> modes of internship, making learning flexible for you.
-                </p>
-              </ScrollReveal>
-
-              {/* Why Join Us */}
-              <ScrollReveal direction="up" delay={300}>
-                <h3 style={{ fontFamily: "'Syne', sans-serif", fontSize: '18px', fontWeight: '700', color: 'var(--black)', marginBottom: '12px' }}>
-                  ✨ Why Join Us?
-                </h3>
-                <ul className="check-list" style={{ padding: 0 }}>
-                  {benefits.map((benefit) => (
-                    <li key={benefit} style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '14px', color: 'var(--gray-600)' }}>
-                      <FiCheck size={16} color="var(--orange)" style={{ strokeWidth: 2.5 }} />
-                      {benefit}
-                    </li>
-                  ))}
-                </ul>
-              </ScrollReveal>
-
-              {/* Contact Details */}
-              <ScrollReveal direction="up" delay={350}>
-                <div style={{
-                  padding: '20px',
-                  background: 'var(--gray-50)',
-                  border: '1px solid var(--card-border)',
-                  borderRadius: '12px',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '8px'
-                }}>
-                  <h4 style={{ margin: 0, fontSize: '14.5px', fontWeight: '700', color: 'var(--black)' }}>📩 Contact Details</h4>
-                  <span style={{ fontSize: '13.5px', color: 'var(--gray-600)' }}>
-                    Email: <a href="mailto:jaccreationhouse@gmail.com" style={{ color: 'var(--orange)', textDecoration: 'none', fontWeight: '600' }}>jaccreationhouse@gmail.com</a>
+                <div className="intd-block">
+                  <span className="intd-eyebrow">
+                    <FiGlobe aria-hidden="true" /> Available Modes
                   </span>
-                  <span style={{ fontSize: '13.5px', color: 'var(--gray-600)' }}>
-                    Phone: <a href="tel:7338891367" style={{ color: 'var(--orange)', textDecoration: 'none', fontWeight: '600' }}>7338891367</a>
-                  </span>
+                  <div className="intd-modes-row">
+                    {modes.map((m) => (
+                      <div key={m.label} className="intd-mode-tag">
+                        <span className="intd-mode-icon" aria-hidden="true">{m.icon}</span>
+                        {m.label}
+                      </div>
+                    ))}
+                  </div>
+                  <p className="intd-body-text" style={{ marginTop: '12px' }}>
+                    We support both <strong>Offline</strong> and <strong>Online</strong> modes,
+                    making learning flexible for you.
+                  </p>
                 </div>
               </ScrollReveal>
 
-              {/* Apply Action */}
-              <ScrollReveal direction="up" delay={400} style={{ marginTop: '10px' }}>
-                <a 
-                  href="https://forms.gle/vNz9mRHVJhjYXjen8" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="btn btn-orange" 
-                  style={{ padding: '16px 36px', fontSize: '16px', display: 'inline-flex', alignItems: 'center', gap: '10px' }}
+              {/* Benefits */}
+              <ScrollReveal direction="up" delay={300}>
+                <div className="intd-block">
+                  <span className="intd-eyebrow">
+                    <FiStar aria-hidden="true" /> Why Join Us?
+                  </span>
+                  <ul className="intd-benefits-list">
+                    {benefits.map((b) => (
+                      <li key={b.text} className="intd-benefit-item">
+                        <span className="intd-benefit-icon" aria-hidden="true">
+                          <FiCheck size={14} strokeWidth={3} />
+                        </span>
+                        <span className="intd-benefit-meta-icon" aria-hidden="true">{b.icon}</span>
+                        {b.text}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </ScrollReveal>
+
+              {/* Contact */}
+              <ScrollReveal direction="up" delay={350}>
+                <div className="intd-contact-card">
+                  <span className="intd-eyebrow">
+                    <FiMail aria-hidden="true" /> Contact Us
+                  </span>
+                  <div className="intd-contact-row">
+                    <span className="intd-contact-icon"><FiMail size={15} /></span>
+                    <a href="mailto:jaccreationhouse@gmail.com" className="intd-contact-link">
+                      jaccreationhouse@gmail.com
+                    </a>
+                  </div>
+                  <div className="intd-contact-row">
+                    <span className="intd-contact-icon"><FiPhone size={15} /></span>
+                    <a href="tel:7338891367" className="intd-contact-link">
+                      7338891367
+                    </a>
+                  </div>
+                </div>
+              </ScrollReveal>
+
+              {/* CTA */}
+              <ScrollReveal direction="up" delay={400}>
+                <a
+                  href="https://forms.gle/vNz9mRHVJhjYXjen8"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="intd-cta-btn"
                 >
-                  🚀 Apply For Internship
+                  Apply For Internship
+                  <FiSend size={16} strokeWidth={2} />
                 </a>
               </ScrollReveal>
             </div>
 
-            {/* Right Side (Desktop) / Top (Mobile): Image Poster */}
-            <ScrollReveal direction="left" delay={100} style={{ flex: 1, width: '100%', maxWidth: '440px', margin: '0 auto' }}>
-              <div style={{
-                borderRadius: '16px',
-                overflow: 'hidden',
-                border: '1px solid var(--card-border)',
-                boxShadow: 'var(--shadow-xl)',
-                background: 'var(--gray-50)',
-                display: 'flex',
-                justifyContent: 'center',
-                alignItems: 'center'
-              }}>
-                <img 
-                  src={internshipProgram} 
-                  alt="Internship Program Flyer" 
-                  style={{ width: '100%', height: 'auto', display: 'block', objectFit: 'contain' }} 
+            {/* ── RIGHT COLUMN: Poster ──────── */}
+            <ScrollReveal direction="left" delay={100}>
+              <div className="intd-poster-wrap">
+                <img
+                  src={internshipProgram}
+                  alt="Internship Program Flyer"
+                  className="intd-poster-img"
                 />
+                <span className="intd-poster-badge">
+                  <span className="intd-badge-dot" />
+                  Now Open
+                </span>
               </div>
             </ScrollReveal>
 
           </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+    </main>
   );
 }
