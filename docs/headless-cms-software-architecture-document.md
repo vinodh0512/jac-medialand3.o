@@ -2,7 +2,7 @@
 
 ## Software Architecture Document
 
-**Prepared for:** JAC Media Land website  
+**Prepared for:** JAC MediaLand website  
 **Repository assessed:** `d:\website\website`  
 **Assessment date:** June 10, 2026  
 **Document status:** Proposed target architecture and implementation roadmap  
@@ -154,7 +154,7 @@ No authentication or authorization exists. The site is public. The only browser-
 
 Current SEO support is minimal:
 
-- A single global title, `JAC Media Land - Making Sense`, exists in `index.html`.
+- A single global title, `JAC MediaLand - Making Sense`, exists in `index.html`.
 - `index.html` includes viewport and favicon metadata.
 - No route-specific titles or descriptions were found.
 - No Open Graph, Twitter Card, canonical URL, robots metadata, XML sitemap, or structured data was found.
@@ -606,7 +606,7 @@ GET                   /v1/admin/tenants/{tenantId}/audit-logs
 {
   "data": {
     "id": "page_uuid",
-    "siteKey": "jac-media-land",
+    "siteKey": "jac-medialand",
     "path": "/",
     "title": "Home",
     "template": "home",
@@ -615,7 +615,7 @@ GET                   /v1/admin/tenants/{tenantId}/audit-logs
         "type": "hero",
         "version": 1,
         "data": {
-          "eyebrow": "JAC Media Land",
+          "eyebrow": "JAC MediaLand",
           "heading": "Come let's feed your Brand Today with innovation",
           "body": "Many of life's failures...",
           "primaryAction": { "label": "Schedule a call", "href": "/contact" },
@@ -635,7 +635,7 @@ GET                   /v1/admin/tenants/{tenantId}/audit-logs
       }
     ],
     "seo": {
-      "title": "JAC Media Land | Digital Services",
+      "title": "JAC MediaLand | Digital Services",
       "description": "Digital design, engineering, and marketing services.",
       "canonicalUrl": "https://example.com/"
     },
@@ -652,7 +652,7 @@ GET                   /v1/admin/tenants/{tenantId}/audit-logs
 ### 7.6 Representative Lead Request and Response
 
 ```json
-POST /v1/public/sites/jac-media-land/forms/contact/submissions
+POST /v1/public/sites/jac-medialand/forms/contact/submissions
 Idempotency-Key: 4f600f16-35dd-4cf3-98dd-e928a893ba76
 
 {

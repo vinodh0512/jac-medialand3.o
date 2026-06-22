@@ -70,7 +70,7 @@ Expected: FAIL because the migration is absent.
 
 - [ ] **Step 3: Implement schema and seed**
 
-Create UUID-based tables, status constraints, tenant/site indexes, RLS policies, and initial JAC Media Land site/settings/services seed data.
+Create UUID-based tables, status constraints, tenant/site indexes, RLS policies, and initial JAC MediaLand site/settings/services seed data.
 
 - [ ] **Step 4: Run test to verify it passes**
 
