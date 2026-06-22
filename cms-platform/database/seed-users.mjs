@@ -16,8 +16,8 @@ import { MongoClient } from 'mongodb';
 /*  Configuration                                                      */
 /* ------------------------------------------------------------------ */
 
-const tenantId = 'tenant-jac-media-land';
-const siteId   = 'site-jac-media-land';
+const tenantId = 'tenant-jac-medialand';
+const siteId   = 'site-jac-medialand';
 const roleId   = 'role-super-admin';
 const now      = new Date();
 

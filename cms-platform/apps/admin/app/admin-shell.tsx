@@ -1,6 +1,5 @@
 'use client';
 
-import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import SessionActions from './session-actions';
@@ -20,7 +19,7 @@ function isActive(pathname: string, href: string): boolean {
   return href === '/' ? pathname === href : pathname.startsWith(href);
 }
 
-export default function AdminShell({ children }: Readonly<{ children: ReactNode }>) {
+export default function AdminShell({ children }: Readonly<{ children: React.ReactNode }>) {
   const pathname = usePathname();
 
   if (pathname === '/login') {

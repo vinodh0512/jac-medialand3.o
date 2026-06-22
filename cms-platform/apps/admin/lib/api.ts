@@ -154,5 +154,5 @@ export function redirectToCmsLogin(): void {
 }
 
 export const cmsSiteId =
-  process.env.NEXT_PUBLIC_CMS_SITE_ID || 'site-jac-media-land';
-export const cmsSiteKey = process.env.NEXT_PUBLIC_CMS_SITE_KEY || 'jac-media-land';
+  process.env.NEXT_PUBLIC_CMS_SITE_ID || 'site-jac-medialand';
+export const cmsSiteKey = process.env.NEXT_PUBLIC_CMS_SITE_KEY || 'jac-medialand';

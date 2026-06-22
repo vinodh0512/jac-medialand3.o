@@ -36,8 +36,8 @@ const collectionNames = [
   'teamMembers'
 ];
 
-const tenantId = 'tenant-jac-media-land';
-const siteId = 'site-jac-media-land';
+const tenantId = 'tenant-jac-medialand';
+const siteId = 'site-jac-medialand';
 const userId = 'user-local-admin';
 const roleId = 'role-super-admin';
 const now = new Date();
@@ -290,7 +290,7 @@ async function seed(db) {
   await db.collection('sites').updateOne(
     { id: siteId },
     {
-      $set: { tenantId, key: 'jac-media-land', name: 'JAC MediaLand', status: 'active', updatedAt: now },
+      $set: { tenantId, key: 'jac-medialand', name: 'JAC MediaLand', status: 'active', updatedAt: now },
       $setOnInsert: { id: siteId, createdAt: now }
     },
     { upsert: true }

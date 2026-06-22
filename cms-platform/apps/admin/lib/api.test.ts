@@ -11,8 +11,8 @@ import {
 
 test('apiUrl removes duplicate slashes and preserves the versioned path', () => {
   assert.equal(
-    apiUrl('/v1/public/sites/jac-media-land/settings', 'http://localhost:4000/'),
-    'http://localhost:4000/v1/public/sites/jac-media-land/settings'
+    apiUrl('/v1/public/sites/jac-medialand/settings', 'http://localhost:4000/'),
+    'http://localhost:4000/v1/public/sites/jac-medialand/settings'
   );
 });
 
@@ -24,7 +24,7 @@ test('createHeaders adds bearer authentication when available', () => {
 });
 
 test('default admin site matches the MongoDB bootstrap membership', () => {
-  assert.equal(cmsSiteId, 'site-jac-media-land');
+  assert.equal(cmsSiteId, 'site-jac-medialand');
 });
 
 test('authenticatedCmsFetch refreshes an expired access token and retries', async () => {
