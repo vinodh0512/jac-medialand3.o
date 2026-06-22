@@ -55,7 +55,7 @@ export default function PrivacyPolicy() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '40px' }}>
             <ScrollReveal direction="up" delay={100}>
               <p style={{ fontSize: '15px', color: 'var(--gray-600)', lineHeight: '1.8', margin: 0 }}>
-                At JAC Media Land, we prioritize the protection and security of your personal data. This privacy document outlines how we collect, store, share, and utilize information provided when you interact with our websites, online services, or application portals.
+                At JAC MediaLand, we prioritize the protection and security of your personal data. This privacy document outlines how we collect, store, share, and utilize information provided when you interact with our websites, online services, or application portals.
               </p>
             </ScrollReveal>
 
@@ -116,7 +116,7 @@ export default function PrivacyPolicy() {
                   If you have inquiries, concerns, or requests regarding this Privacy Policy or your data usage, reach out directly to our privacy compliance officer.
                 </p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '13px', fontWeight: '600', color: 'var(--black)' }}>
-                  <span>JAC Media Land Compliance Desk</span>
+                  <span>JAC MediaLand Compliance Desk</span>
                   <span style={{ color: 'var(--orange)' }}>privacy@jacmedia.in</span>
                   <span style={{ color: 'var(--gray-400)' }}>Coimbatore, Tamil Nadu, India</span>
                 </div>

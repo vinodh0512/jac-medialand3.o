@@ -11,7 +11,7 @@ export interface WhatsAppEnquiry {
 export function createWhatsAppUrl(enquiry: WhatsAppEnquiry): string {
   const phone = enquiry.phone?.trim();
   const lines = [
-    'Hello JAC Media Land,',
+    'Hello JAC MediaLand,',
     '',
     "I'd like to discuss a project.",
     '',

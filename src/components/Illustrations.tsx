@@ -134,7 +134,7 @@ export function HomeHeroIllustration({ className }: IllustrationProps) {
         <rect x="270" y="540" width="455" height="100" rx="14" fill="#0c0d12" stroke="rgba(255,255,255,0.03)" />
         <text x="290" y="570" fill="#34d399" fontSize="11" fontFamily="monospace">✓ Build compiled successfully</text>
         <text x="290" y="595" fill="rgba(255,255,255,0.4)" fontSize="11" fontFamily="monospace">npm run deploy:prod --optimize</text>
-        <text x="290" y="620" fill="#ea580c" fontSize="11" fontFamily="monospace">JAC Media Land - v1.4.2 [Online]</text>
+        <text x="290" y="620" fill="#ea580c" fontSize="11" fontFamily="monospace">JAC MediaLand - v1.4.2 [Online]</text>
       </g>
 
       {/* ── FLOATING ANALYTICS CARD (TOP RIGHT) ── */}

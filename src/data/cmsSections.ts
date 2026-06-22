@@ -126,7 +126,7 @@ export const fallbackCareerOpenings: CareerOpeningItem[] = [
     location: 'Erode, Tamil Nadu / Flexible',
     employmentType: 'General Application',
     workplaceType: 'Flexible',
-    description: 'Tell us what you do well, what you want to learn next, and why JAC Media Land interests you.',
+    description: 'Tell us what you do well, what you want to learn next, and why JAC MediaLand interests you.',
     responsibilities: ['Share the work you want to do and the problems you enjoy solving.'],
     requirements: ['A thoughtful introduction and examples of relevant work or learning.'],
     benefits: ['Consideration for suitable current and future opportunities.'],
@@ -138,7 +138,7 @@ export const fallbackCareerOpenings: CareerOpeningItem[] = [
 export const fallbackContacts: ContactItem[] = [
   {
     slug: 'primary',
-    title: 'JAC Media Land Contact',
+    title: 'JAC MediaLand Contact',
     phone: '+91 73388 91367',
     phoneHref: 'tel:+917338891367',
     email: 'jaccreationhouse@gmail.com',

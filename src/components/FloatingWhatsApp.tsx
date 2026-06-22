@@ -2,7 +2,7 @@ import { FiMessageCircle } from 'react-icons/fi';
 import { createWhatsAppGreeting } from '../utils/whatsapp';
 
 export default function FloatingWhatsApp() {
-  const whatsappUrl = createWhatsAppGreeting("Hi JAC Media Land, I'd like to discuss a project.");
+  const whatsappUrl = createWhatsAppGreeting("Hi JAC MediaLand, I'd like to discuss a project.");
 
   return (
     <a

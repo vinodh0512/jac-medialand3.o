@@ -87,7 +87,7 @@ export default function Portfolio() {
                   <div className="overlay-text">
                     <div className="ot-label">Website for</div>
                     <div className="ot-title">{project.industry}</div>
-                    <div className="ot-by">developed by <b>JAC Media Land</b></div>
+                    <div className="ot-by">developed by <b>JAC MediaLand</b></div>
                   </div>
                 </div>
                 <div className="card-bottom portfolio-project-footer">

@@ -28,7 +28,7 @@ export default function InternshipDetails() {
       <section className="section" style={{ background: 'var(--hero-bg)', padding: '60px 40px', borderBottom: '1px solid var(--card-border)' }}>
         <div className="wrap" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <ScrollReveal direction="up" delay={100}>
-            <span className="chip">JAC Media Land Dream Zone</span>
+            <span className="chip">JAC MediaLand Dream Zone</span>
           </ScrollReveal>
           <ScrollReveal direction="up" delay={150}>
             <h1 style={{ fontFamily: "'Syne', sans-serif", fontSize: '46px', fontWeight: '800', color: 'var(--black)', margin: 0 }}>Internship Program</h1>
@@ -78,7 +78,7 @@ export default function InternshipDetails() {
                   Shape Your Future Today
                 </h2>
                 <p style={{ fontSize: '15px', color: 'var(--gray-600)', lineHeight: '1.8' }}>
-                  Kickstart your career with hands-on industry experience and expert mentorship at <strong>JAC Media Land</strong>. Our Internship Program is designed to help students and freshers develop practical skills, work on real-time projects, and gain professional exposure in the digital world.
+                  Kickstart your career with hands-on industry experience and expert mentorship at <strong>JAC MediaLand</strong>. Our Internship Program is designed to help students and freshers develop practical skills, work on real-time projects, and gain professional exposure in the digital world.
                 </p>
               </ScrollReveal>
 

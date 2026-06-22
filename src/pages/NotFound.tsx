@@ -10,7 +10,7 @@ export default function NotFound() {
             This page has moved or does not exist.
           </h1>
           <p className="section-sub" style={{ marginBottom: '30px', lineHeight: '1.7' }}>
-            Use one of the options below to continue exploring JAC Media Land.
+            Use one of the options below to continue exploring JAC MediaLand.
           </p>
           <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '12px' }}>
             <Link to="/" className="btn btn-orange">Return Home</Link>

@@ -6,17 +6,17 @@ export default function TermsOfService() {
     {
       icon: <FiFileText size={20} color="var(--orange)" />,
       title: '1. Acceptance of Terms',
-      desc: 'By visiting and accessing pages under JAC Media Land, you consent to be legally bound by these Terms of Service. If you disagree with any terms defined, you must immediately terminate access to our websites and portals.'
+      desc: 'By visiting and accessing pages under JAC MediaLand, you consent to be legally bound by these Terms of Service. If you disagree with any terms defined, you must immediately terminate access to our websites and portals.'
     },
     {
       icon: <FiAward size={20} color="var(--orange)" />,
       title: '2. Intellectual Property Rights',
-      desc: 'All resources, code, layouts, vectors, typography, trademarks, and multimedia files on this platform are owned by JAC Media Land and are protected under international copyright and trademark laws. Unauthorized reproduction or use is strictly prohibited.'
+      desc: 'All resources, code, layouts, vectors, typography, trademarks, and multimedia files on this platform are owned by JAC MediaLand and are protected under international copyright and trademark laws. Unauthorized reproduction or use is strictly prohibited.'
     },
     {
       icon: <FiAlertTriangle size={20} color="var(--orange)" />,
       title: '3. Limitation of Liability',
-      desc: 'JAC Media Land services are provided on an "as is" and "as available" basis. We make no representations or warranties regarding system uptime or error-free rendering. Under no circumstances will we be liable for damages resulting from platform downtime.'
+      desc: 'JAC MediaLand services are provided on an "as is" and "as available" basis. We make no representations or warranties regarding system uptime or error-free rendering. Under no circumstances will we be liable for damages resulting from platform downtime.'
     },
     {
       icon: <FiAlertCircle size={20} color="var(--orange)" />,
@@ -55,7 +55,7 @@ export default function TermsOfService() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '40px' }}>
             <ScrollReveal direction="up" delay={100}>
               <p style={{ fontSize: '15px', color: 'var(--gray-600)', lineHeight: '1.8', margin: 0 }}>
-                Please review these Terms of Service carefully before utilizing our applications, platforms, or services. These terms form a legally binding contract governing access to JAC Media Land systems.
+                Please review these Terms of Service carefully before utilizing our applications, platforms, or services. These terms form a legally binding contract governing access to JAC MediaLand systems.
               </p>
             </ScrollReveal>
 
@@ -116,7 +116,7 @@ export default function TermsOfService() {
                   For compliance questions, service licensing options, or specific partnerships terms, please email our legal desk.
                 </p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '13px', fontWeight: '600', color: 'var(--black)' }}>
-                  <span>JAC Media Land Legal Affairs</span>
+                  <span>JAC MediaLand Legal Affairs</span>
                   <span style={{ color: 'var(--orange)' }}>legal@jacmedia.in</span>
                   <span style={{ color: 'var(--gray-400)' }}>Coimbatore, Tamil Nadu, India</span>
                 </div>

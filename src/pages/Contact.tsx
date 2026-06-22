@@ -55,7 +55,7 @@ export default function Contact() {
       : 'WhatsApp opened with your enquiry. The CMS was unavailable, so review the prepared message and tap Send to contact us.');
   };
 
-  const scheduleUrl = createWhatsAppGreeting('Hello JAC Media Land, I would like to schedule an online meeting.');
+  const scheduleUrl = createWhatsAppGreeting('Hello JAC MediaLand, I would like to schedule an online meeting.');
 
   return (
     <main className="page contact-page" style={{ display: 'block' }}>

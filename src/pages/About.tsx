@@ -194,7 +194,7 @@ export default function About() {
         <div className="space-container">
           <ScrollReveal direction="up" delay={100}>
             <div className="home-section-heading">
-              <span className="chip">Inside JAC Media Land</span>
+              <span className="chip">Inside JAC MediaLand</span>
               <h2>Our Space</h2>
               <p>A creative environment designed for focused thinking, open collaboration, and meaningful progress.</p>
             </div>

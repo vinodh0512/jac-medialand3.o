@@ -57,7 +57,7 @@ export default function Careers() {
           <div className="careers-hero-layout">
             <ScrollReveal direction="up" delay={60}>
               <div className="careers-hero-copy">
-                <span className="chip">Careers at JAC Media Land</span>
+                <span className="chip">Careers at JAC MediaLand</span>
                 <h1>Do meaningful work with people who care about the details.</h1>
                 <p>We&apos;re a growing team of designers, engineers, and creators who value curiosity, dependable execution, and learning together.</p>
                 <div className="careers-actions">

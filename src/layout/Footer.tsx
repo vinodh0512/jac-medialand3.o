@@ -13,7 +13,7 @@ export default function Footer() {
               <img className="logo-mark" src={logoImageDark} alt="JAC MediaLand Logo" />
               <div>
                 <span className="logo-text">JAC MediaLand</span>
-                <span className="logo-sub">making sense</span>
+                <span className="logo-sub">IT Solutions</span>
               </div>
             </Link>
             <p className="footer-desc">Empowering businesses globally with cutting-edge digital solutions, robust engineering, and seamless user experiences.</p>
@@ -71,7 +71,7 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <span>Copyright 2026 JAC Media Land Pvt. Ltd. All rights reserved.</span>
+          <span>Copyright 2026 JAC MediaLand Pvt. Ltd. All rights reserved.</span>
           <button className="back-top" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Back to top">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15" /></svg>
           </button>

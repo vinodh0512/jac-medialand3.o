@@ -30,7 +30,7 @@ export default function CareerOpening() {
           <div className="career-opening-hero-layout">
             <ScrollReveal direction="up" delay={60}>
               <div>
-                <span className="chip">{opening.department || 'Careers at JAC Media Land'}</span>
+                <span className="chip">{opening.department || 'Careers at JAC MediaLand'}</span>
                 <h1>{opening.title}</h1>
                 <p>{opening.description}</p>
                 <div className="career-opening-meta">
