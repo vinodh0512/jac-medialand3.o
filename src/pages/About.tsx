@@ -35,13 +35,13 @@ export default function About() {
         <div className="about-hero-container">
           <div className="about-hero-left">
             <ScrollReveal direction="up" delay={100}>
-              <span className="chip">About JAC Media Land</span>
+              <span className="chip">About JAC MediaLand</span>
               <h1>Learn About <span>Us.</span></h1>
               <p className="about-hero-lead">A youth-powered creative and technology company building thoughtful digital experiences with clarity, precision, and purpose.</p>
             </ScrollReveal>
             <ScrollReveal direction="up" delay={200}>
               <div className="about-story">
-                <p>JAC Media Land upholds a high standard of excellence in building meaningful and dependable solutions in India.</p>
+                <p>JAC MediaLand upholds a high standard of excellence in building meaningful and dependable solutions in India.</p>
                 <p>Whether you're launching from the ground up or aiming to elevate an existing venture, we infuse every project with fresh perspective and strategic excellence.</p>
                 <p>Our team is made up of level-headed problem solvers, steady under pressure, solution-oriented, and fully committed to bringing your vision to life with clarity and precision.</p>
                 <p>We're more than just a tech company! We're a youth-powered culture, driven by deep expertise, bold creativity, and a relentless passion for shaping what's next.</p>
@@ -55,7 +55,7 @@ export default function About() {
         </div>
       </section>
 
-      {/* LIFE AT JAC MEDIA LAND */}
+      {/* LIFE AT JAC MEDIALAND */}
       <section className="life">
         <div className="life-container">
           <ScrollReveal direction="right" delay={100} className="life-img">
@@ -64,10 +64,10 @@ export default function About() {
           </ScrollReveal>
           <ScrollReveal direction="left" delay={200} className="life-right">
             <span className="chip">Life at JAC</span>
-            <h2>Life at JAC Media Land</h2>
+            <h2>Life at JAC MediaLand</h2>
             <div className="sub">A workplace where curiosity is encouraged, people feel supported, and passion fuels progress.</div>
-            <p>At JAC Media Land, we believe that great innovation thrives in a positive and collaborative environment. Our culture is built on the foundation of mutual respect, continuous learning, and creative freedom. We nurture a healthy ecosystem where ideas are encouraged, individuality is celebrated, and every voice is heard.</p>
-            <p>We are not just building technology — we are building a community of forward-thinkers driven by curiosity and purpose. With an open-door policy, flexible thinking, and a strong focus on work-life balance, JAC Media Land is a place where careers flourish, friendships grow, and innovation never stops.</p>
+            <p>At JAC MediaLand, we believe that great innovation thrives in a positive and collaborative environment. Our culture is built on the foundation of mutual respect, continuous learning, and creative freedom. We nurture a healthy ecosystem where ideas are encouraged, individuality is celebrated, and every voice is heard.</p>
+            <p>We are not just building technology — we are building a community of forward-thinkers driven by curiosity and purpose. With an open-door policy, flexible thinking, and a strong focus on work-life balance, JAC MediaLand is a place where careers flourish, friendships grow, and innovation never stops.</p>
             <div className="life-values">
               {[
                 { label: 'Creative Freedom', icon: <FiZap /> },
@@ -135,20 +135,20 @@ export default function About() {
               <div className="founder-photo-wrap">
                 <img
                   src={getFounderImageUrl(founder.image)}
-                  alt={`${founder.title}, Founder and CEO of JAC Media Land`}
+                  alt={`${founder.title}, Founder and CEO of JAC MediaLand`}
                   className="founder-photo"
                 />
                 <span className="founder-photo-label">Founder Spotlight</span>
               </div>
               <div className="founder-content">
                 <span className="founder-badge"><FiAward aria-hidden="true" /> Founder & CEO</span>
-                <p className="founder-eyebrow">Leading the vision behind JAC Media Land</p>
+                <p className="founder-eyebrow">Leading the vision behind JAC MediaLand</p>
                 <h3>{founder.title}</h3>
                 <p className="founder-role">{founder.role}</p>
                 <p className="founder-message">{founder.message}</p>
                 <div className="founder-signature" aria-hidden="true">
                   <span />
-                  <strong>JAC Media Land</strong>
+                  <strong>JAC MediaLand</strong>
                 </div>
               </div>
             </article>
