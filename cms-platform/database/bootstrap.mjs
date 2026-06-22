@@ -182,7 +182,7 @@ const structuredContent = {
       employmentType: 'General Application',
       workplaceType: 'Flexible',
       salary: '',
-      description: 'Tell us what you do well, what you want to learn next, and why JAC Media Land interests you.',
+      description: 'Tell us what you do well, what you want to learn next, and why JAC MediaLand interests you.',
       responsibilities: [
         'Share the kind of work you want to do and the problems you enjoy solving.',
         'Tell us how you collaborate, learn, and make useful progress.'
@@ -202,7 +202,7 @@ const structuredContent = {
   contacts: [
     {
       slug: 'primary',
-      title: 'JAC Media Land Contact',
+      title: 'JAC MediaLand Contact',
       phone: '+91 73388 91367',
       phoneHref: 'tel:+917338891367',
       email: 'jaccreationhouse@gmail.com',
@@ -282,7 +282,7 @@ async function seed(db) {
   await db.collection('tenants').updateOne(
     { id: tenantId },
     {
-      $set: { name: 'JAC Media Land', status: 'active', updatedAt: now },
+      $set: { name: 'JAC MediaLand', status: 'active', updatedAt: now },
       $setOnInsert: { id: tenantId, createdAt: now }
     },
     { upsert: true }
@@ -290,7 +290,7 @@ async function seed(db) {
   await db.collection('sites').updateOne(
     { id: siteId },
     {
-      $set: { tenantId, key: 'jac-media-land', name: 'JAC Media Land', status: 'active', updatedAt: now },
+      $set: { tenantId, key: 'jac-media-land', name: 'JAC MediaLand', status: 'active', updatedAt: now },
       $setOnInsert: { id: siteId, createdAt: now }
     },
     { upsert: true }
@@ -335,10 +335,10 @@ async function seed(db) {
     { tenantId, siteId, slug: 'home' },
     {
       $set: {
-        title: 'JAC Media Land',
+        title: 'JAC MediaLand',
         status: 'published',
         blocks: [],
-        seo: { title: 'JAC Media Land' },
+        seo: { title: 'JAC MediaLand' },
         publishedAt: now,
         updatedAt: now
       },
@@ -372,7 +372,7 @@ async function seed(db) {
       $set: {
         tenantId,
         visibility: 'public',
-        value: { name: 'JAC Media Land', email: 'jaccreationhouse@gmail.com' },
+        value: { name: 'JAC MediaLand', email: 'jaccreationhouse@gmail.com' },
         updatedAt: now
       },
       $setOnInsert: { id: 'setting-site-identity', siteId, namespace: 'site', key: 'identity', createdAt: now }

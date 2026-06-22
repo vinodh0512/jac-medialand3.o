@@ -264,7 +264,7 @@ export default function SettingsPage() {
                 </button>
               </div>
               <div className="settings-form-grid">
-                <label>Business name<input value={siteName} onChange={(e) => setSiteName(e.target.value)} placeholder="JAC Media Land" /></label>
+                <label>Business name<input value={siteName} onChange={(e) => setSiteName(e.target.value)} placeholder="JAC MediaLand" /></label>
                 <label>Contact email<input type="email" value={siteEmail} onChange={(e) => setSiteEmail(e.target.value)} placeholder="hello@example.com" /></label>
                 <label>Phone number<input value={sitePhone} onChange={(e) => setSitePhone(e.target.value)} placeholder="+91 73388 91367" /></label>
                 <label>Tagline<input value={siteTagline} onChange={(e) => setSiteTagline(e.target.value)} placeholder="Creative agency. Real outcomes." /></label>
@@ -329,7 +329,7 @@ export default function SettingsPage() {
                 </button>
               </div>
               <div className="settings-form-grid">
-                <label>Default meta title<input value={metaTitle} onChange={(e) => setMetaTitle(e.target.value)} placeholder="JAC Media Land — Creative Digital Agency" /></label>
+                <label>Default meta title<input value={metaTitle} onChange={(e) => setMetaTitle(e.target.value)} placeholder="JAC MediaLand — Creative Digital Agency" /></label>
                 <label>Google Analytics ID<input value={analyticsId} onChange={(e) => setAnalyticsId(e.target.value)} placeholder="G-XXXXXXXXXX" /></label>
               </div>
               <label>Default meta description<textarea rows={3} value={metaDescription} onChange={(e) => setMetaDescription(e.target.value)} placeholder="A concise summary of your website for search engines (150-160 characters)..." /></label>

@@ -34,7 +34,7 @@ export default function LoginPage() {
 
   return (
     <section className="page narrow">
-      <div className="page-heading"><div><span>Secure workspace</span><h1>Welcome back.</h1><p>Sign in to publish website content, review enquiries, and keep JAC Media Land up to date.</p></div></div>
+      <div className="page-heading"><div><span>Secure workspace</span><h1>Welcome back.</h1><p>Sign in to publish website content, review enquiries, and keep JAC MediaLand up to date.</p></div></div>
       <form className="panel form" onSubmit={submit}>
         <label>Email<input name="email" type="email" required autoComplete="email" /></label>
         <label>Password<input name="password" type="password" required minLength={8} autoComplete="current-password" /></label>

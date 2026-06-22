@@ -8,7 +8,7 @@
   editorial content, media, forms, leads, refresh tokens, and audit logs
 - Explicit `tenantId` and `siteId` filters in MongoDB content and lead
   repositories
-- MongoDB bootstrap command with JAC Media Land seed content and local admin
+- MongoDB bootstrap command with JAC MediaLand seed content and local admin
 - HMAC access/refresh tokens, single-use refresh rotation, persisted refresh
   revocation, permissions, and site membership checks
 - Public pages, services, settings, menus, and form-submission endpoints

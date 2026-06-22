@@ -4,7 +4,7 @@
  * Usage:  node database/seed-users.mjs
  *
  * Creates four team accounts with the Super Admin role on the
- * JAC Media Land tenant/site. Safe to re-run — uses upserts.
+ * JAC MediaLand tenant/site. Safe to re-run — uses upserts.
  */
 
 import { setServers } from 'node:dns';
@@ -117,7 +117,7 @@ async function seedUsers() {
     }
 
     console.log(`\nAll ${USERS.length} users seeded with password: ${PASSWORD}`);
-    console.log('Role: Super Admin | Tenant: JAC Media Land');
+    console.log('Role: Super Admin | Tenant: JAC MediaLand');
   } finally {
     await client.close();
   }

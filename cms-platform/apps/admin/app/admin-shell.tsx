@@ -1,5 +1,6 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import SessionActions from './session-actions';
@@ -19,7 +20,7 @@ function isActive(pathname: string, href: string): boolean {
   return href === '/' ? pathname === href : pathname.startsWith(href);
 }
 
-export default function AdminShell({ children }: Readonly<{ children: React.ReactNode }>) {
+export default function AdminShell({ children }: Readonly<{ children: ReactNode }>) {
   const pathname = usePathname();
 
   if (pathname === '/login') {
@@ -63,7 +64,7 @@ export default function AdminShell({ children }: Readonly<{ children: React.Reac
         <header className="topbar">
           <div className="site-context">
             <span>Active site</span>
-            <strong>JAC Media Land</strong>
+            <strong>JAC MediaLand</strong>
           </div>
           <div className="topbar-actions">
             <a href={process.env.NODE_ENV === 'production' ? 'https://website-azure-seven-51.vercel.app' : 'http://localhost:5173'} target="_blank" rel="noreferrer">View website</a>
