@@ -9,7 +9,7 @@ export default function Hero() {
         <div style={{ position: 'absolute', bottom: '-15%', right: '-8%', width: '500px', height: '500px', background: 'rgba(99, 102, 241, 0.09)', borderRadius: '50%', filter: 'blur(140px)', zIndex: 0, pointerEvents: 'none' }} />
         <div className="hero-inner">
           <div className="hero-text">
-            <span className="hero-eyebrow"><span style={{ width: 6, height: 6, borderRadius: "50%", background: "#10b981", display: "inline-block", boxShadow: "0 0 8px #10b981" }}></span> JAC Media Land</span>
+            <span className="hero-eyebrow"><span style={{ width: 6, height: 6, borderRadius: "50%", background: "#10b981", display: "inline-block", boxShadow: "0 0 8px #10b981" }}></span> JAC MediaLand</span>
             <h1 className="hero-heading">Architecting the Future of<br /><span className="gradient-keyword">Digital Innovation</span></h1>
             <p className="hero-sub">We empower businesses with cutting-edge software engineering, premium branding, and scalable web & mobile solutions.</p>
             <div className="hero-cta">
