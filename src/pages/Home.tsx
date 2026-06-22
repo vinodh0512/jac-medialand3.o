@@ -60,7 +60,7 @@ export default function Home() {
           <div className="hero-content-left">
             <ScrollReveal direction="up" delay={100}>
               <span className="hero-eyebrow-pill">
-                JAC Media Land
+                JAC MediaLand
               </span>
             </ScrollReveal>
             
@@ -81,7 +81,7 @@ export default function Home() {
             <ScrollReveal direction="up" delay={400}>
               <div className="hero-cta-group">
                 <Link to="/contact" className="btn btn-primary cta-btn">Schedule a call</Link>
-                <Link to="/about" className="hero-video-trigger" style={{ textDecoration: 'none' }} aria-label="Learn how JAC Media Land works">
+                <Link to="/about" className="hero-video-trigger" style={{ textDecoration: 'none' }} aria-label="Learn how JAC MediaLand works">
                   <span className="hero-play-btn" aria-hidden="true">
                     <FiPlay size={18} fill="var(--orange)" color="var(--orange)" style={{ transform: "translateX(2px)" }} />
                   </span>
