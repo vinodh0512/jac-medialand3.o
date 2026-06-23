@@ -70,17 +70,20 @@ export const fallbackTeamMembers: TeamMemberItem[] = [
     slug: 'john-charles',
     title: 'John Charles',
     role: 'Founder and CEO',
-    image: 'john-founder.jpg',
+    image: 'john.JPG',
     featured: true,
     message: 'Building a team where thoughtful ideas, bold creativity, and dependable execution come together to create work that matters.'
   },
-  { slug: 'dharanidhran-p', title: 'DHARANIDHRAN P', role: 'HR & MANAGER', image: 'gowtham.webp?v=3' },
-  { slug: 'kapeesh-s', title: 'KAPEESH S', role: 'TEAM LEAD', image: 'saranya.webp?v=3' },
-  { slug: 'gowshik-s', title: 'GOWSHIK S', role: 'DEVELOPER', image: 'kanishk.webp?v=3' },
-  { slug: 'mohan-raj-p', title: 'MOHAN RAJ P', role: 'UI UX DESIGNER', image: 'logesh.webp?v=3' },
-  { slug: 'sahaya-stephen-s', title: 'SAHAYA STEPHEN S', role: 'DATA ANALYST', image: 'haritha.webp?v=3' },
-  { slug: 'vinodh-t', title: 'VINODH T', role: 'DEVELOPER', image: 'ganapathi.webp?v=3' },
-  { slug: 'mounika-v-m', title: 'MOUNIKA V M', role: 'SOCIAL MEDIA MANAGER', image: 'angamuthu.webp?v=3' }
+  { slug: 'dharanidhran-p', title: 'DHARANIDHRAN P', role: 'HR & MANAGER', image: 'dharani1.png?v=3' },
+  { slug: 'kapeesh-s', title: 'KAPEESH S', role: 'TEAM LEAD', image: 'kappes.png?v=3' },
+  { slug: 'gowshik-s', title: 'GOWSHIK S', role: 'DEVELOPER', image: 'gowsi.png?v=3' },
+  { slug: 'mohan-raj-p', title: 'MOHAN RAJ P', role: 'UI UX DESIGNER', image: 'mohan.png?v=3' },
+  { slug: 'sahaya-stephen-s', title: 'SAHAYA STEPHEN S', role: 'DATA ANALYST', image: 'stephe.png?v=3' },
+  { slug: 'vinodh-t', title: 'VINODH T', role: 'DEVELOPER', image: 'vino.png?v=3' },
+  { slug: 'mounika-v-m', title: 'MOUNIKA V M', role: 'SOCIAL MEDIA MANAGER', image: 'monik.png?v=3' },
+  { slug: 'nithyasree-m', title: 'NITHYASREE M', role: 'SOCIAL MEDIA MANAGEMENT', image: 'nithy.jpeg?v=3' },
+  { slug: 'aswinprabu-s', title: 'ASWINPRABU S', role: 'DIGITAL MARKETIER', image: 'aswin.jpeg?v=3' },
+  { slug: 'mugesh-v', title: 'MUGESH V', role: 'DIGITAL MARKETIER ', image: 'mugesh.jpeg?v=3' }
 ];
 
 export const fallbackPortfolioProjects: PortfolioProjectItem[] = [

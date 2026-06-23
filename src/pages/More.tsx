@@ -40,6 +40,68 @@ export default function More() {
 
           {/* Two Cards Grid */}
           <div className="coming-soon-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '32px', marginBottom: '64px', maxWidth: '850px', margin: '0 auto 64px', textAlign: 'left' }}>
+
+             {/* Card 2: JAC Construction */}
+            <div className="coming-soon-card" style={{
+              background: 'var(--white)',
+              border: '1px solid var(--card-border)',
+              borderRadius: '24px',
+              padding: '36px 30px',
+              boxShadow: 'var(--shadow-md)',
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              transition: 'var(--transition)',
+              position: 'relative',
+              overflow: 'hidden'
+            }}>
+              <div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '28px' }}>
+                  <div style={{
+                    width: '60px',
+                    height: '60px',
+                    borderRadius: '16px',
+                    background: 'var(--orange-light)',
+                    color: 'var(--orange)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    boxShadow: 'inset 0 0 10px rgba(0,0,0,0.02)'
+                  }}>
+                    <FiHome size={26} />
+                  </div>
+                  <span style={{ fontSize: '10px', fontWeight: '800', letterSpacing: '1px', textTransform: 'uppercase', color: 'var(--orange)', background: 'var(--orange-light)', padding: '4px 12px', borderRadius: '50px' }}>
+                    Construction
+                  </span>
+                </div>
+                
+                <h2 style={{ fontSize: '26px', fontWeight: '800', letterSpacing: '-0.5px', marginBottom: '16px', color: 'var(--black)', fontFamily: "'Syne', sans-serif" }}>
+                  JAC Construction
+                </h2>
+                
+                <p style={{ fontSize: '14px', color: 'var(--gray-600)', lineHeight: '1.7', marginBottom: '28px' }}>
+                  Pioneering modern building development, civil engineering, and architectural contracting. We craft custom premium residences and commercial projects with structural excellence and refined finishes.
+                </p>
+
+                <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '32px' }}>
+                  <li style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '13px', color: 'var(--black)', fontWeight: '600' }}>
+                    <FiCheck size={16} style={{ color: 'var(--orange)' }} /> Custom Residential & Commercial Build
+                  </li>
+                  <li style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '13px', color: 'var(--black)', fontWeight: '600' }}>
+                    <FiCheck size={16} style={{ color: 'var(--orange)' }} /> Eco-Friendly Engineering & Design
+                  </li>
+                  <li style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '13px', color: 'var(--black)', fontWeight: '600' }}>
+                    <FiCheck size={16} style={{ color: 'var(--orange)' }} /> End-to-End Contracting Services
+                  </li>
+                </ul>
+              </div>
+
+              <div className="btn-3d btn-3d-secondary" style={{ width: '100%', textAlign: 'center', cursor: 'default', opacity: 0.8 }}>
+                <span className="button_top" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '8px', width: '100%', background: 'var(--gray-100)', color: 'var(--gray-400)', border: '1px solid var(--card-border)' }}>
+                  <span>Coming Soon</span>
+                </span>
+              </div>
+            </div>
             
             {/* Card 1: JAC Cars */}
             <div className="coming-soon-card" style={{
@@ -103,68 +165,7 @@ export default function More() {
               </div>
             </div>
 
-            {/* Card 2: JAC Construction */}
-            <div className="coming-soon-card" style={{
-              background: 'var(--white)',
-              border: '1px solid var(--card-border)',
-              borderRadius: '24px',
-              padding: '36px 30px',
-              boxShadow: 'var(--shadow-md)',
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'space-between',
-              transition: 'var(--transition)',
-              position: 'relative',
-              overflow: 'hidden'
-            }}>
-              <div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '28px' }}>
-                  <div style={{
-                    width: '60px',
-                    height: '60px',
-                    borderRadius: '16px',
-                    background: 'var(--orange-light)',
-                    color: 'var(--orange)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    boxShadow: 'inset 0 0 10px rgba(0,0,0,0.02)'
-                  }}>
-                    <FiHome size={26} />
-                  </div>
-                  <span style={{ fontSize: '10px', fontWeight: '800', letterSpacing: '1px', textTransform: 'uppercase', color: 'var(--orange)', background: 'var(--orange-light)', padding: '4px 12px', borderRadius: '50px' }}>
-                    Construction
-                  </span>
-                </div>
-                
-                <h2 style={{ fontSize: '26px', fontWeight: '800', letterSpacing: '-0.5px', marginBottom: '16px', color: 'var(--black)', fontFamily: "'Syne', sans-serif" }}>
-                  JAC Construction
-                </h2>
-                
-                <p style={{ fontSize: '14px', color: 'var(--gray-600)', lineHeight: '1.7', marginBottom: '28px' }}>
-                  Pioneering modern building development, civil engineering, and architectural contracting. We craft custom premium residences and commercial projects with structural excellence and refined finishes.
-                </p>
-
-                <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '32px' }}>
-                  <li style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '13px', color: 'var(--black)', fontWeight: '600' }}>
-                    <FiCheck size={16} style={{ color: 'var(--orange)' }} /> Custom Residential & Commercial Build
-                  </li>
-                  <li style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '13px', color: 'var(--black)', fontWeight: '600' }}>
-                    <FiCheck size={16} style={{ color: 'var(--orange)' }} /> Eco-Friendly Engineering & Design
-                  </li>
-                  <li style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '13px', color: 'var(--black)', fontWeight: '600' }}>
-                    <FiCheck size={16} style={{ color: 'var(--orange)' }} /> End-to-End Contracting Services
-                  </li>
-                </ul>
-              </div>
-
-              <div className="btn-3d btn-3d-secondary" style={{ width: '100%', textAlign: 'center', cursor: 'default', opacity: 0.8 }}>
-                <span className="button_top" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '8px', width: '100%', background: 'var(--gray-100)', color: 'var(--gray-400)', border: '1px solid var(--card-border)' }}>
-                  <span>Coming Soon</span>
-                </span>
-              </div>
-            </div>
-
+           
           </div>
         </div>
       </section>
