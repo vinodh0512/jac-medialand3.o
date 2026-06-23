@@ -70,27 +70,38 @@ export const fallbackTeamMembers: TeamMemberItem[] = [
     slug: 'john-charles',
     title: 'John Charles',
     role: 'Founder and CEO',
-    image: 'john.JPG',
+    image: 'john-founder.jpg',
     featured: true,
     message: 'Building a team where thoughtful ideas, bold creativity, and dependable execution come together to create work that matters.'
   },
-  { slug: 'dharanidhran-p', title: 'DHARANIDHRAN P', role: 'HR & MANAGER', image: 'dharani1.png' },
-  { slug: 'kapeesh-s', title: 'KAPEESH S', role: 'TEAM LEAD', image: 'kappes.png?v=3' },
-  { slug: 'gowshik-s', title: 'GOWSHIK S', role: 'DEVELOPER', image: 'gowsi.png?v=3' },
-  { slug: 'mohan-raj-p', title: 'MOHAN RAJ P', role: 'UI UX DESIGNER', image: 'mohan.png?v=3' },
-  { slug: 'sahaya-stephen-s', title: 'SAHAYA STEPHEN S', role: 'DATA ANALYST', image: 'stephe.png?v=3' },
-  { slug: 'vinodh-t', title: 'VINODH T', role: 'DEVELOPER', image: 'vino.png?v=3' },
-  { slug: 'mounika-v-m', title: 'MOUNIKA V M', role: 'SOCIAL MEDIA MANAGER', image: 'monik.png?v=3' },
-  { slug: 'nithyasree-m', title: 'NITHYASREE M', role: 'SOCIAL MEDIA MANAGEMENT', image: 'nithy.jpeg?v=3' },
-  { slug: 'aswinprabu-s', title: 'ASWINPRABU S', role: 'DIGITAL MARKETIER', image: 'aswin.jpeg?v=3' },
-  { slug: 'mugesh-v', title: 'MUGESH V', role: 'DIGITAL MARKETIER ', image: 'mugesh.jpeg?v=3' }
+  { slug: 'dharanidhran-p', title: 'DHARANIDHRAN P', role: 'HR & MANAGER', image: 'gowtham.webp?v=3' },
+  { slug: 'kapeesh-s', title: 'KAPEESH S', role: 'TEAM LEAD', image: 'saranya.webp?v=3' },
+  { slug: 'gowshik-s', title: 'GOWSHIK S', role: 'DEVELOPER', image: 'kanishk.webp?v=3' },
+  { slug: 'mohan-raj-p', title: 'MOHAN RAJ P', role: 'UI UX DESIGNER', image: 'logesh.webp?v=3' },
+  { slug: 'sahaya-stephen-s', title: 'SAHAYA STEPHEN S', role: 'DATA ANALYST', image: 'haritha.webp?v=3' },
+  { slug: 'vinodh-t', title: 'VINODH T', role: 'DEVELOPER', image: 'ganapathi.webp?v=3' },
+  { slug: 'mounika-v-m', title: 'MOUNIKA V M', role: 'SOCIAL MEDIA MANAGER', image: 'angamuthu.webp?v=3' }
 ];
 
 export const fallbackPortfolioProjects: PortfolioProjectItem[] = [
   { slug: 'gym', title: 'Gym', industry: 'Fitness', category: 'development', url: 'https://gym-ten-sandy.vercel.app/', visual: 'portfolio-visual-gym' },
   { slug: 'travel-agency', title: 'Travel Agency', industry: 'Travel', category: 'development', url: 'https://travel-agency-livid-delta.vercel.app/', visual: 'portfolio-visual-travel' },
   { slug: 'real-estate', title: 'Real Estate', industry: 'Property', category: 'development', url: 'https://real-estate-delta-lake.vercel.app/', visual: 'portfolio-visual-estate' },
-  { slug: 'chartered-accountants', title: 'Chartered Accountants', industry: 'Professional services', category: 'development', url: 'https://chartered-accountant-website-opal.vercel.app/', visual: 'portfolio-visual-accountants' }
+  { slug: 'chartered-accountants', title: 'Chartered Accountants', industry: 'Professional services', category: 'development', url: 'https://chartered-accountant-website-opal.vercel.app/', visual: 'portfolio-visual-accountants' },
+  { slug: 'logo-1', title: 'TM Brand Identity', industry: 'Corporate', category: 'logo', url: '/logos/1.webp', visual: '/logos/1.webp' },
+  { slug: 'logo-2', title: 'Kidhev Logo', industry: 'Healthcare', category: 'logo', url: '/logos/2.webp', visual: '/logos/2.webp' },
+  { slug: 'logo-3', title: 'Ww- Design', industry: 'Creative', category: 'logo', url: '/logos/3.webp', visual: '/logos/3.webp' },
+  { slug: 'logo-4', title: 'GOTFYD Branding', industry: 'Marketing', category: 'logo', url: '/logos/4.webp', visual: '/logos/4.webp' },
+  { slug: 'logo-5', title: 'Toilal ELE Logo', industry: 'Industrial', category: 'logo', url: '/logos/5.webp', visual: '/logos/5.webp' },
+  { slug: 'logo-6', title: 'Uunet Wordmark', industry: 'Technology', category: 'logo', url: '/logos/6.webp', visual: '/logos/6.webp' },
+  { slug: 'logo-7', title: 'HlGA Brand Identity', industry: 'Media', category: 'logo', url: '/logos/7.webp', visual: '/logos/7.webp' },
+  { slug: 'logo-8', title: 'NM Monogram', industry: 'Creative', category: 'logo', url: '/logos/8.webp', visual: '/logos/8.webp' },
+  { slug: 'logo-9', title: 'Level Up Learning', industry: 'Education', category: 'logo', url: '/logos/9.webp', visual: '/logos/9.webp' },
+  { slug: 'logo-10', title: 'JAC Creative Brand', industry: 'Services', category: 'logo', url: '/logos/10.webp', visual: '/logos/10.webp' },
+  { slug: 'logo-11', title: 'Lvel Design Logo', industry: 'Wellness', category: 'logo', url: '/logos/11.webp', visual: '/logos/11.webp' },
+  { slug: 'logo-12', title: 'Corporate Emblem', industry: 'Finance', category: 'logo', url: '/logos/12.webp', visual: '/logos/12.webp' },
+  { slug: 'logo-13', title: 'Upwork Identity', industry: 'Technology', category: 'logo', url: '/logos/13.webp', visual: '/logos/13.webp' },
+  { slug: 'logo-14', title: 'VVM Traders', industry: 'Agriculture', category: 'logo', url: '/logos/14.webp', visual: '/logos/14.webp' }
 ];
 
 export const fallbackPrograms: ProgramItem[] = [

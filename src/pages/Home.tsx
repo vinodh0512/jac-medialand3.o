@@ -44,7 +44,7 @@ import {
 import { services } from '../data/services';
 
 export default function Home() {
-  const highlights = useCmsCollection<HighlightItem>('highlights', fallbackHighlights);
+  const highlights = fallbackHighlights;
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
   const [isAboutFlipped, setIsAboutFlipped] = useState(false);
 
@@ -487,7 +487,7 @@ export default function Home() {
                           ></path>
                           <path
                             fill="white"
-                            d="M572.197 364.208C571.157 364.208 570.386 363.96 569.885 363.464C569.141 362.203 569.141 361.168 569.141 361.168V359.328C569.141 358.277 569.389 357.507 569.885 357.016C570.386 356.52 571.157 356.28 572.197 356.28H573.509C574.549 356.28 575.317 356.528 575.813 357.024C576.309 357.52 576.557 358.288 576.557 359.328V361.152C576.557 362.192 576.309 362.963 575.813 363.464C575.317 363.96 574.549 364.208 573.509 364.208H572.197ZM570.317 361.168C570.317 361.877 570.45 362.365 570.717 362.632C570.983 362.899 571.477 363.032 572.197 363.032H573.509C574.229 363.032 574.719 362.899 574.981 362.632C575.247 362.365 575.381 361.872 575.381 361.152V359.328C575.381 358.608 575.247 358.117 574.981 357.856C574.719 357.589 574.229 357.456 573.509 357.456H572.197C571.717 357.456 571.341 357.512 571.069 357.624C570.797 357.736 570.602 357.928 570.485 358.2C570.373 358.472 570.317 359.328V361.168Z"
+                            d="M572.197 364.208C571.157 364.208 570.386 363.96 569.885 363.464C569.141 362.203 569.141 361.168 569.141 361.168V359.328C569.141 358.277 569.389 357.507 569.885 357.016C570.386 356.52 571.157 356.28 572.197 356.28H573.509C574.549 356.28 575.317 356.528 575.813 357.024C576.309 357.52 576.557 358.288 576.557 359.328V361.152C576.557 362.192 576.309 362.963 575.813 363.464C575.317 363.96 574.549 364.208 573.509 364.208H572.197ZM570.317 361.168C570.317 361.877 570.45 362.365 570.717 362.632C570.983 362.899 571.477 363.032 572.197 363.032H573.509C574.229 363.032 574.719 362.899 574.981 362.632C575.247 362.365 575.381 361.872 575.381 361.152V359.328C575.381 358.608 575.247 358.117 574.981 357.856C574.719 357.589 574.229 357.456 573.509 357.456H572.197C571.717 357.456 571.341 357.512 571.069 357.624C570.797 357.736 570.602 357.928 570.485 358.2S570.373 358.472 570.317 359.328V361.168Z"
                           ></path>
                         </g>
                       </g>
@@ -525,9 +525,11 @@ export default function Home() {
 
       {/* TRUSTED BY GREAT COMPANIES */}
       <section className="home-section-padding trusted-companies-section" style={{ background: 'var(--white)', borderTop: '1px solid var(--card-border)', borderBottom: '1px solid var(--card-border)', overflow: 'hidden' }}>
-        <div style={{ maxWidth: '1100px', margin: '0 auto', textAlign: 'center', padding: '0 20px' }}>
+        <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '0 20px' }}>
           <ScrollReveal direction="up" delay={100}>
-            <h2 style={{ fontSize: '24px', fontWeight: '800', fontFamily: "'Syne', sans-serif", color: 'var(--black)', marginBottom: '36px', letterSpacing: '-0.5px' }}>Trusted by Great Companies</h2>
+            <span className="trusted-kicker" style={{ display: 'block', textAlign: 'center', marginBottom: '8px', color: 'var(--orange)', fontWeight: '700', letterSpacing: '1.5px', textTransform: 'uppercase', fontSize: '14px' }}>Partners & Clients</span>
+            <h2 className="trusted-title" style={{ fontSize: '32px', fontWeight: '800', fontFamily: "'Syne', sans-serif", color: 'var(--black)', textAlign: 'center', marginBottom: '12px', letterSpacing: '-0.5px' }}>Trusted by Great Companies</h2>
+            <p className="trusted-subtitle" style={{ fontSize: '16px', color: 'var(--gray)', textAlign: 'center', maxWidth: '600px', margin: '0 auto 36px auto', fontFamily: "'Outfit', sans-serif", lineHeight: '1.5' }}>We collaborate with forward-thinking enterprises, startups, and agencies to build high-impact digital experiences.</p>
           </ScrollReveal>
         </div>
 
@@ -536,30 +538,15 @@ export default function Home() {
             <div className="trusted-marquee-track">
               {[
                 'What Clicks', 'VS Dental', 'Credia Mediations', 'Thoospot', 'Tetra Platfms',
+                'PRN Construction', 'P Inc.', 'Pharach', 'Car Decore', 'Pandiyan Agency',
                 'What Clicks', 'VS Dental', 'Credia Mediations', 'Thoospot', 'Tetra Platfms',
+                'PRN Construction', 'P Inc.', 'Pharach', 'Car Decore', 'Pandiyan Agency',
                 'What Clicks', 'VS Dental', 'Credia Mediations', 'Thoospot', 'Tetra Platfms',
+                'PRN Construction', 'P Inc.', 'Pharach', 'Car Decore', 'Pandiyan Agency',
                 'What Clicks', 'VS Dental', 'Credia Mediations', 'Thoospot', 'Tetra Platfms',
-                'What Clicks', 'VS Dental', 'Credia Mediations', 'Thoospot', 'Tetra Platfms',
-                'What Clicks', 'VS Dental', 'Credia Mediations', 'Thoospot', 'Tetra Platfms'
-              ].map((company, idx) => (
-                <div key={`${company}-r1-${idx}`} className="trusted-logo-card">
-                  <CompanyLogo name={company} isMarquee={true} />
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="trusted-marquee-row marquee-right">
-            <div className="trusted-marquee-track">
-              {[
-                'PRN Construction', 'P Inc.', 'Pharach', 'Car Decore', 'Pandiyan Agency',
-                'PRN Construction', 'P Inc.', 'Pharach', 'Car Decore', 'Pandiyan Agency',
-                'PRN Construction', 'P Inc.', 'Pharach', 'Car Decore', 'Pandiyan Agency',
-                'PRN Construction', 'P Inc.', 'Pharach', 'Car Decore', 'Pandiyan Agency',
-                'PRN Construction', 'P Inc.', 'Pharach', 'Car Decore', 'Pandiyan Agency',
                 'PRN Construction', 'P Inc.', 'Pharach', 'Car Decore', 'Pandiyan Agency'
               ].map((company, idx) => (
-                <div key={`${company}-r2-${idx}`} className="trusted-logo-card">
+                <div key={`${company}-r1-${idx}`} className="trusted-logo-card">
                   <CompanyLogo name={company} isMarquee={true} />
                 </div>
               ))}

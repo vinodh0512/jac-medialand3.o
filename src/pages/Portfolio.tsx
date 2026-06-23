@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { FiArrowRight, FiBriefcase, FiExternalLink, FiFolder, FiGrid } from 'react-icons/fi';
+import { FiArrowRight, FiBriefcase, FiExternalLink, FiFolder, FiGrid, FiZoomIn, FiX, FiChevronLeft, FiChevronRight } from 'react-icons/fi';
 import { useCmsCollection } from '../api/useCmsCollection';
 import { fallbackPortfolioProjects, type PortfolioProjectItem } from '../data/cmsSections';
 import ScrollReveal from '../components/ScrollReveal';
@@ -16,9 +16,39 @@ const portfolioFilters = [
 
 const getDisplayUrl = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$/, '');
 
+function resolveUrl(path: string | undefined): string {
+  if (!path) return '';
+  if (path.startsWith('http')) return path;
+  const baseUrl = import.meta.env.BASE_URL || '/';
+  const cleanPath = path.startsWith('/') ? path.substring(1) : path;
+  const finalBaseUrl = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
+  return `${finalBaseUrl}${cleanPath}`;
+}
+
 export default function Portfolio() {
   const [activeFilter, setActiveFilter] = useState('all');
-  const projects = useCmsCollection<PortfolioProjectItem>('portfolioProjects', fallbackPortfolioProjects);
+  const [activeLogoIndex, setActiveLogoIndex] = useState<number | null>(null);
+  
+  const projects = fallbackPortfolioProjects;
+  const logoProjects = projects.filter((project) => project.category === 'logo');
+
+  useEffect(() => {
+    if (activeLogoIndex === null) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setActiveLogoIndex(null);
+      } else if (e.key === 'ArrowLeft') {
+        setActiveLogoIndex((prev) => (prev !== null ? (prev - 1 + logoProjects.length) % logoProjects.length : null));
+      } else if (e.key === 'ArrowRight') {
+        setActiveLogoIndex((prev) => (prev !== null ? (prev + 1) % logoProjects.length : null));
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [activeLogoIndex, logoProjects.length]);
+
   const filters = portfolioFilters.map((filter) => ({
     ...filter,
     count: filter.id === 'all'
@@ -119,33 +149,63 @@ export default function Portfolio() {
 
         {visibleProjects.length > 0 ? (
           <div className="portfolio-grid portfolio-deployed-grid" aria-label={`${activeCategory.label} projects`}>
-            {visibleProjects.map((project, index) => (
-              <a
-                key={project.slug}
-                className="port-card fade-in portfolio-deployed-card"
-                href={project.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`View ${project.title} live website`}
-              >
-                <div className={`card-img ${project.visual}`}>
-                  <div className="url-bar">{getDisplayUrl(project.url)}</div>
-                  <div className="portfolio-project-number">{String(index + 1).padStart(2, '0')}</div>
-                  <div className="overlay-text">
-                    <div className="ot-label">Website for</div>
-                    <div className="ot-title">{project.industry}</div>
-                    <div className="ot-by">developed by <b>JAC MediaLand</b></div>
+            {visibleProjects.map((project, index) => {
+              const isLogo = project.category === 'logo';
+              const logoIndex = isLogo ? logoProjects.findIndex((p) => p.slug === project.slug) : -1;
+
+              return (
+                <a
+                  key={project.slug}
+                  className={`port-card fade-in portfolio-deployed-card ${isLogo ? 'portfolio-logo-card' : ''}`}
+                  href={isLogo ? '#show-logo' : project.url}
+                  target={isLogo ? '_self' : '_blank'}
+                  rel={isLogo ? undefined : 'noopener noreferrer'}
+                  onClick={isLogo ? (e) => {
+                    e.preventDefault();
+                    if (logoIndex !== -1) setActiveLogoIndex(logoIndex);
+                  } : undefined}
+                  aria-label={isLogo ? `View ${project.title} logo design` : `View ${project.title} live website`}
+                >
+                  <div
+                    className={`card-img ${!isLogo ? project.visual : ''}`}
+                    style={isLogo ? {
+                      backgroundColor: '#ffffff',
+                      padding: '24px'
+                    } : {}}
+                  >
+                    {isLogo ? (
+                      <img 
+                        src={resolveUrl(project.visual)} 
+                        alt={project.title} 
+                        style={{
+                          maxWidth: '100%',
+                          maxHeight: '100%',
+                          objectFit: 'contain',
+                          display: 'block'
+                        }}
+                      />
+                    ) : (
+                      <>
+                        <div className="url-bar">{getDisplayUrl(project.url)}</div>
+                        <div className="overlay-text">
+                          <div className="ot-label">Website for</div>
+                          <div className="ot-title">{project.industry}</div>
+                          <div className="ot-by">developed by <b>JAC MediaLand</b></div>
+                        </div>
+                      </>
+                    )}
+                    <div className="portfolio-project-number">{String(index + 1).padStart(2, '0')}</div>
                   </div>
-                </div>
-                <div className="card-bottom portfolio-project-footer">
-                  <div>
-                    <h3>{project.title}</h3>
-                    <span className="dev">Development</span>
+                  <div className="card-bottom portfolio-project-footer">
+                    <div>
+                      <h3>{project.title}</h3>
+                      <span className={isLogo ? 'logo' : 'dev'}>{isLogo ? 'Logo Design' : 'Development'}</span>
+                    </div>
+                    {isLogo ? <FiZoomIn aria-hidden="true" /> : <FiExternalLink aria-hidden="true" />}
                   </div>
-                  <FiExternalLink aria-hidden="true" />
-                </div>
-              </a>
-            ))}
+                </a>
+              );
+            })}
           </div>
         ) : (
           <div className="portfolio-empty-state" role="status">
@@ -177,6 +237,68 @@ export default function Portfolio() {
           </ScrollReveal>
         </div>
       </section>
+
+      {/* ── LIGHTBOX MODAL ────────────────────────────────────── */}
+      {activeLogoIndex !== null && logoProjects[activeLogoIndex] && (() => {
+        const activeLogo = logoProjects[activeLogoIndex];
+        
+        const handlePrev = (e: React.MouseEvent) => {
+          e.stopPropagation();
+          setActiveLogoIndex((prev) => (prev !== null ? (prev - 1 + logoProjects.length) % logoProjects.length : null));
+        };
+
+        const handleNext = (e: React.MouseEvent) => {
+          e.stopPropagation();
+          setActiveLogoIndex((prev) => (prev !== null ? (prev + 1) % logoProjects.length : null));
+        };
+
+        return (
+          <div 
+            className="lightbox-overlay" 
+            onClick={() => setActiveLogoIndex(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Logo preview gallery"
+          >
+            <button 
+              className="lightbox-close" 
+              onClick={() => setActiveLogoIndex(null)}
+              aria-label="Close preview"
+            >
+              <FiX />
+            </button>
+
+            <button 
+              className="lightbox-nav lightbox-nav-left" 
+              onClick={handlePrev}
+              aria-label="Previous logo"
+            >
+              <FiChevronLeft />
+            </button>
+
+            <div className="lightbox-content-wrapper" onClick={(e) => e.stopPropagation()}>
+              <img 
+                src={resolveUrl(activeLogo.visual)} 
+                alt={activeLogo.title} 
+                className="lightbox-image"
+              />
+              <div className="lightbox-info">
+                <h3>{activeLogo.title}</h3>
+                <span className="lightbox-category">{activeLogo.industry} — Logo Design</span>
+                <span className="lightbox-counter">Logo {activeLogoIndex + 1} of {logoProjects.length}</span>
+              </div>
+            </div>
+
+            <button 
+              className="lightbox-nav lightbox-nav-right" 
+              onClick={handleNext}
+              aria-label="Next logo"
+            >
+              <FiChevronRight />
+            </button>
+          </div>
+        );
+      })()}
     </main>
   );
 }

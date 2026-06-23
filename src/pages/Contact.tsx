@@ -16,7 +16,7 @@ import { useCmsCollection } from '../api/useCmsCollection';
 import { fallbackContacts, type ContactItem } from '../data/cmsSections';
 
 export default function Contact() {
-  const contacts = useCmsCollection<ContactItem>('contacts', fallbackContacts);
+  const contacts = fallbackContacts;
   const contact = contacts[0] ?? fallbackContacts[0];
   const [formData, setFormData] = useState({
     name: '',

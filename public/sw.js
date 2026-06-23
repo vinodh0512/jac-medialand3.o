@@ -1,11 +1,11 @@
-﻿// JAC MediaLand Service Worker - Cache-First + Streaming Video
-const CACHE_VERSION = 'v5';
-const STATIC_CACHE  = 'jac-static-v5';
-const BUNDLE_CACHE  = 'jac-bundle-v5';
-const VIDEO_CACHE   = 'jac-video-v5';
-const FONT_CACHE    = 'jac-font-v5';
+// JAC MediaLand Service Worker - Cache-First + Streaming Video
+const CACHE_VERSION = 'v7';
+const STATIC_CACHE  = 'jac-static-v7';
+const BUNDLE_CACHE  = 'jac-bundle-v7';
+const VIDEO_CACHE   = 'jac-video-v7';
+const FONT_CACHE    = 'jac-font-v7';
 
-const PRECACHE_URLS = ['/', '/index.html', '/favicon.jpg', '/favicon.svg'];
+const PRECACHE_URLS = ['/', '/index.html', '/favicon.webp', '/favicon.svg'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -27,8 +27,8 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
+  if (url.hostname === 'localhost' || url.hostname === '127.0.0.1') return;
   if (url.pathname.startsWith('/v1/')) return;
-  if (url.hostname.includes('localhost') && (url.pathname.includes('hot-update') || url.pathname.includes('@vite'))) return;
 
   if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
     event.respondWith(cacheFirst(event.request, FONT_CACHE)); return;
@@ -45,7 +45,7 @@ self.addEventListener('fetch', (event) => {
   if (url.pathname.match(/\.(js|css)$/i) && url.pathname.includes('/assets/')) {
     event.respondWith(cacheFirst(event.request, BUNDLE_CACHE)); return;
   }
-  event.respondWith(staleWhileRevalidate(event.request, STATIC_CACHE));
+  event.respondWith(networkFirst(event.request, STATIC_CACHE));
 });
 
 async function cacheFirst(request, cacheName) {
@@ -61,14 +61,19 @@ async function cacheFirst(request, cacheName) {
   } catch { return new Response('', { status: 503 }); }
 }
 
-async function staleWhileRevalidate(request, cacheName) {
+async function networkFirst(request, cacheName) {
   const cache = await caches.open(cacheName);
-  const cached = await cache.match(request);
-  const fetchPromise = fetch(request).then((r) => {
-    if (r && r.status === 200) cache.put(request, r.clone());
-    return r;
-  }).catch(() => undefined);
-  return cached || fetchPromise;
+  try {
+    const networkResponse = await fetch(request);
+    if (networkResponse && networkResponse.status === 200) {
+      cache.put(request, networkResponse.clone());
+    }
+    return networkResponse;
+  } catch {
+    const cached = await cache.match(request);
+    if (cached) return cached;
+    return new Response('', { status: 503 });
+  }
 }
 
 async function handleVideo(request) {

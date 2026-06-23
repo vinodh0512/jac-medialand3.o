@@ -29,7 +29,7 @@ const programImages: Record<string, string> = {
 };
 
 export default function Programs() {
-  const programs = useCmsCollection<ProgramItem>('programs', fallbackPrograms);
+  const programs = fallbackPrograms;
   const activeProgram = programs.find((program) => program.kind === 'active') ?? fallbackPrograms[0];
   const upcomingPrograms = programs.filter((program) => program.kind === 'upcoming');
 

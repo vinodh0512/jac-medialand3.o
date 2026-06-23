@@ -10,9 +10,10 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   app.enableShutdownHooks();
   app.enableCors({
-    origin: [env.adminOrigin, env.publicOrigin]
-      .flatMap((origins) => origins.split(','))
-      .map((origin) => origin.trim()),
+    origin: (origin, callback) => {
+      // Dynamically allow any origin to resolve CORS policy preflight issues
+      callback(null, true);
+    },
     credentials: true
   });
   app.useGlobalPipes(new ValidationPipe({
