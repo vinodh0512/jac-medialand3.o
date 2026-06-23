@@ -74,7 +74,7 @@ export const fallbackTeamMembers: TeamMemberItem[] = [
     featured: true,
     message: 'Building a team where thoughtful ideas, bold creativity, and dependable execution come together to create work that matters.'
   },
-  { slug: 'dharanidhran-p', title: 'DHARANIDHRAN P', role: 'HR & MANAGER', image: 'dharani1.png' },
+  { slug: 'dharanidhran-p', title: 'DHARANIDHRAN P', role: 'HR & MANAGER', image: '/team/dharani1.png' },
   { slug: 'kapeesh-s', title: 'KAPEESH S', role: 'TEAM LEAD', image: 'kappes.png?v=3' },
   { slug: 'gowshik-s', title: 'GOWSHIK S', role: 'DEVELOPER', image: 'gowsi.png?v=3' },
   { slug: 'mohan-raj-p', title: 'MOHAN RAJ P', role: 'UI UX DESIGNER', image: 'mohan.png?v=3' },
