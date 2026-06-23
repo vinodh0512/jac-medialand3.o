@@ -25,6 +25,7 @@ import { teamMemberImageUrl } from '../utils/cloudinary';
 function getMemberImageUrl(image: string | undefined): string | null {
   if (!image) return null;
   if (image.startsWith('http')) return image;
+  if (image.startsWith('/')) return image;
   if (image.startsWith('team/')) return teamMemberImageUrl(image, 320);
   return `${import.meta.env.BASE_URL}team/${image}`;
 }
@@ -32,6 +33,7 @@ function getMemberImageUrl(image: string | undefined): string | null {
 function getFounderImageUrl(image: string | undefined): string {
   if (!image) return johnFounderImg;
   if (image.startsWith('http')) return image;
+  if (image.startsWith('/')) return image;
   if (image.startsWith('team/')) return teamMemberImageUrl(image, 600);
   if (image.includes('john-founder')) return johnFounderImg;
   return `${import.meta.env.BASE_URL}team/${image}`;
