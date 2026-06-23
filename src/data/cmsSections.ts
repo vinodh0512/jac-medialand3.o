@@ -74,13 +74,16 @@ export const fallbackTeamMembers: TeamMemberItem[] = [
     featured: true,
     message: 'Building a team where thoughtful ideas, bold creativity, and dependable execution come together to create work that matters.'
   },
-  { slug: 'dharanidhran-p', title: 'DHARANIDHRAN P', role: 'HR & MANAGER', image: 'gowtham.webp?v=3' },
-  { slug: 'kapeesh-s', title: 'KAPEESH S', role: 'TEAM LEAD', image: 'saranya.webp?v=3' },
-  { slug: 'gowshik-s', title: 'GOWSHIK S', role: 'DEVELOPER', image: 'kanishk.webp?v=3' },
-  { slug: 'mohan-raj-p', title: 'MOHAN RAJ P', role: 'UI UX DESIGNER', image: 'logesh.webp?v=3' },
-  { slug: 'sahaya-stephen-s', title: 'SAHAYA STEPHEN S', role: 'DATA ANALYST', image: 'haritha.webp?v=3' },
-  { slug: 'vinodh-t', title: 'VINODH T', role: 'DEVELOPER', image: 'ganapathi.webp?v=3' },
-  { slug: 'mounika-v-m', title: 'MOUNIKA V M', role: 'SOCIAL MEDIA MANAGER', image: 'angamuthu.webp?v=3' }
+  { slug: 'dharanidhran-p', title: 'DHARANIDHRAN P', role: 'HR & MANAGER', image: 'dharanidhran.png' },
+  { slug: 'kapeesh-s', title: 'KAPEESH S', role: 'TEAM LEAD', image: 'kapeesh.png' },
+  { slug: 'gowshik-s', title: 'GOWSHIK S', role: 'DEVELOPER', image: 'gowshik.png' },
+  { slug: 'mohan-raj-p', title: 'MOHAN RAJ P', role: 'UI UX DESIGNER', image: 'mohan.png' },
+  { slug: 'sahaya-stephen-s', title: 'SAHAYA STEPHEN S', role: 'DATA ANALYST', image: 'stephen.png' },
+  { slug: 'vinodh-t', title: 'VINODH T', role: 'DEVELOPER', image: 'vinodh.png' },
+  { slug: 'mounika-v-m', title: 'MOUNIKA V M', role: 'SOCIAL MEDIA MANAGER', image: 'mounika.png' },
+  { slug: 'nithya-sree-m', title: 'Nithya Sree M', role: 'Social Media Management', image: 'nithya.png' },
+  { slug: 'aswinprabu', title: 'Aswinprabu', role: 'Digital Marketing', image: 'aswin.png' },
+  { slug: 'mugesh', title: 'Mugesh', role: 'Digital Marketing', image: 'mugesh.png' }
 ];
 
 export const fallbackPortfolioProjects: PortfolioProjectItem[] = [
