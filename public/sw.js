@@ -5,7 +5,7 @@ const BUNDLE_CACHE  = 'jac-bundle-v5';
 const VIDEO_CACHE   = 'jac-video-v5';
 const FONT_CACHE    = 'jac-font-v5';
 
-const PRECACHE_URLS = ['/', '/index.html', '/favicon.webp', '/favicon.svg'];
+const PRECACHE_URLS = ['/', '/index.html', '/favicon.jpg', '/favicon.svg'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
